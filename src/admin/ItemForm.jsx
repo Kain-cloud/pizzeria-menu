@@ -68,7 +68,8 @@ export default function ItemForm({ item, categories, onClose, onSave }) {
           ...prev.translations,
           en: { name: displayName, description },
           it: translations.it,
-          es: translations.es
+          es: translations.es,
+          al: translations.al
         }
       }));
     } catch (err) {
@@ -195,7 +196,7 @@ export default function ItemForm({ item, categories, onClose, onSave }) {
           {/* Translations (Gemini) */}
           <div className="bg-brand-50 rounded-lg p-3 border border-brand-100 flex flex-col gap-2">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-semibold text-brand-600 uppercase tracking-wider">Translations (IT, ES)</span>
+              <span className="text-[12px] font-semibold text-brand-600 uppercase tracking-wider">Translations (IT, ES, AL)</span>
               {isGeminiConfigured() && (
                 <button 
                   type="button" 
@@ -210,7 +211,8 @@ export default function ItemForm({ item, categories, onClose, onSave }) {
             {formData.translations?.it?.name && (
               <div className="text-[12px] text-warm-600">
                 <div>🇮🇹 {formData.translations.it.name}</div>
-                <div>🇪🇸 {formData.translations.es.name}</div>
+                {formData.translations?.es?.name && <div>🇪🇸 {formData.translations.es.name}</div>}
+                {formData.translations?.al?.name && <div>🇦🇱 {formData.translations.al.name}</div>}
               </div>
             )}
           </div>

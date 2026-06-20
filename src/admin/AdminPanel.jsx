@@ -14,7 +14,7 @@ export default function AdminPanel({ session }) {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  
+
   const [editingItem, setEditingItem] = useState(null);
   const [isCreatingItem, setIsCreatingItem] = useState(false);
   const [deletingItem, setDeletingItem] = useState(null);
@@ -32,10 +32,10 @@ export default function AdminPanel({ session }) {
         supabase.from('menu_items').select('*').order('sort_order'),
         supabase.from('categories').select('*').order('sort_order')
       ]);
-      
+
       if (itemsRes.error) throw itemsRes.error;
       if (catsRes.error) throw catsRes.error;
-      
+
       setItems(itemsRes.data);
       setCategories(catsRes.data);
       setError(null);
@@ -92,14 +92,14 @@ export default function AdminPanel({ session }) {
     const newCats = [...categories];
     const draggedIndex = newCats.findIndex(c => c.id === draggedId);
     const targetIndex = newCats.findIndex(c => c.id === targetId);
-    
+
     const [draggedItem] = newCats.splice(draggedIndex, 1);
     newCats.splice(targetIndex, 0, draggedItem);
-    
+
     setCategories(newCats);
     setIsSavingOrder(true);
     try {
-      await Promise.all(newCats.map((cat, i) => 
+      await Promise.all(newCats.map((cat, i) =>
         supabase.from('categories').update({ sort_order: i }).eq('id', cat.id)
       ));
     } finally {
@@ -126,7 +126,7 @@ export default function AdminPanel({ session }) {
           {activeTab !== 'analytics' && (
             <div className="flex items-center gap-3">
               {isSavingOrder && <span className="text-[12px] font-medium text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md animate-pulse">Saving changes...</span>}
-              <button 
+              <button
                 onClick={() => activeTab === 'items' ? setIsCreatingItem(true) : setIsCreatingCat(true)}
                 className="bg-brand-500 hover:bg-brand-600 text-white border-none px-4 py-2 rounded-lg text-[13px] font-semibold cursor-pointer transition-colors shadow-sm"
               >
@@ -145,14 +145,14 @@ export default function AdminPanel({ session }) {
 
         <div className="p-6 flex-1 overflow-y-auto">
           {activeTab === 'items' && (
-            <AdminItemsTab 
-              items={items} categories={categories} 
-              onToggleStatus={handleToggleItemAvailable} onEdit={setEditingItem} onDelete={setDeletingItem} 
+            <AdminItemsTab
+              items={items} categories={categories}
+              onToggleStatus={handleToggleItemAvailable} onEdit={setEditingItem} onDelete={setDeletingItem}
             />
           )}
           {activeTab === 'categories' && (
-            <AdminCategoriesTab 
-              categories={categories} itemsCountMap={itemsCountMap} 
+            <AdminCategoriesTab
+              categories={categories} itemsCountMap={itemsCountMap}
               onToggleStatus={handleToggleCatAvailable} onEdit={setEditingCat} onDelete={setDeletingCat} onReorder={handleReorderCategory}
             />
           )}
@@ -163,29 +163,29 @@ export default function AdminPanel({ session }) {
       </div>
 
       {(isCreatingItem || editingItem) && (
-        <ItemForm 
-          item={editingItem} categories={categories} 
+        <ItemForm
+          item={editingItem} categories={categories}
           onClose={() => { setIsCreatingItem(false); setEditingItem(null); }}
           onSave={() => { setIsCreatingItem(false); setEditingItem(null); loadData(); }}
         />
       )}
 
       {deletingItem && (
-        <DeleteConfirm 
+        <DeleteConfirm
           count={1} onConfirm={handleDeleteItem} onCancel={() => setDeletingItem(null)}
         />
       )}
 
       {(isCreatingCat || editingCat) && (
-        <CategoryForm 
-          category={editingCat} 
+        <CategoryForm
+          category={editingCat}
           onClose={() => { setIsCreatingCat(false); setEditingCat(null); }}
           onSave={() => { setIsCreatingCat(false); setEditingCat(null); loadData(); }}
         />
       )}
 
       {deletingCat && (
-        <DeleteConfirm 
+        <DeleteConfirm
           count={1} onConfirm={handleDeleteCat} onCancel={() => setDeletingCat(null)}
         />
       )}

@@ -19,7 +19,7 @@ async function callGemini(contents) {
 
 /**
  * Translate a menu item's name and description into target languages.
- * Returns { it: { name, description }, es: { name, description } }
+ * Returns { it: { name, description }, es: { name, description }, al: { name, description } }
  */
 export async function translateMenuItem(name, description, sourceLang = 'en') {
   const prompt = `Translate this restaurant menu item accurately. Keep it natural and appetizing.
@@ -30,7 +30,7 @@ Name: "${name}"
 Description: "${description}"
 
 Return this exact JSON structure:
-{"it":{"name":"...","description":"..."},"es":{"name":"...","description":"..."}}`;
+{"it":{"name":"...","description":"..."},"es":{"name":"...","description":"..."},"al":{"name":"...","description":"..."}}`;
 
   const text = await callGemini([{ role: 'user', parts: [{ text: prompt }] }]);
 
