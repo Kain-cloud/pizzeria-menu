@@ -2,14 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---- Base typography & rendering ---- */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
 /* ---- Scrollbar hiding ---- */
-.hide-scrollbar::-webkit-scrollbar { display: none; }
-.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
 
 /* ---- Skeleton shimmer ---- */
 @keyframes shimmer {
-  0% { background-position: -400px 0; }
-  100% { background-position: 400px 0; }
+  0% {
+    background-position: -400px 0;
+  }
+
+  100% {
+    background-position: 400px 0;
+  }
 }
 
 .skeleton {
@@ -21,8 +39,15 @@
 
 /* ---- Chat bubble entrance ---- */
 @keyframes chat-slide-up {
-  from { opacity: 0; transform: translateY(12px) scale(0.96); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .chat-enter {
@@ -31,8 +56,15 @@
 
 /* ---- Fade in for cards ---- */
 @keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .animate-fade-in {
@@ -41,7 +73,9 @@
 
 /* ---- Analytics bar animation ---- */
 @keyframes bar-grow {
-  from { width: 0; }
+  from {
+    width: 0;
+  }
 }
 
 .bar-animate {
@@ -52,6 +86,35 @@
 .toggle-track {
   transition: background-color 0.2s ease;
 }
+
 .toggle-thumb {
   transition: left 0.2s ease;
+}
+
+/* ---- Subtle card hover ---- */
+.card-hover {
+  @apply transition-all duration-200;
+}
+
+.card-hover:hover {
+  @apply shadow-lg -translate-y-0.5 border-warm-300;
+}
+
+/* ---- Focus ring consistency ---- */
+*:focus-visible {
+  @apply outline-none ring-2 ring-brand-500/40 ring-offset-1 ring-offset-white;
+}
+
+/* ---- Subtle image loading fade ---- */
+img {
+  @apply transition-opacity duration-300;
+}
+
+img[loading="lazy"] {
+  opacity: 0;
+}
+
+img[loading="lazy"].loaded,
+img[loading="lazy"]:not([src=""]) {
+  opacity: 1;
 }

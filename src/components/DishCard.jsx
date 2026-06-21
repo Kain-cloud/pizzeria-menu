@@ -40,9 +40,8 @@ export default function DishCard({ item, isSearching, categoryMap }) {
   return (
     <div
       ref={cardRef}
-      className={`flex bg-white rounded-xl border border-warm-200 overflow-hidden transition-all hover:shadow-md hover:border-warm-300 animate-fade-in ${
-        !item.is_available ? 'opacity-60 grayscale-[25%]' : ''
-      }`}
+      className={`flex bg-white rounded-xl border border-warm-200 overflow-hidden card-hover animate-fade-in ${!item.is_available ? 'opacity-60 grayscale-[25%]' : ''
+        }`}
     >
       {/* Image / Emoji */}
       <div className="w-[88px] shrink-0 bg-warm-100 flex items-center justify-center">
