@@ -5,8 +5,8 @@ import { translateMenuItem, isGeminiConfigured } from '../lib/gemini';
 
 export default function ItemForm({ item, categories, onClose, onSave }) {
   const isEditing = !!item;
-  
-  const initialDisplayName = isEditing 
+
+  const initialDisplayName = isEditing
     ? item.slug.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
     : '';
 
@@ -14,7 +14,7 @@ export default function ItemForm({ item, categories, onClose, onSave }) {
 
   const initialPrices = item?.prices || { default: 0 };
   const hasSizes = initialPrices.s !== undefined;
-  
+
   const [priceType, setPriceType] = useState(hasSizes ? 'sizes' : 'single');
   const [priceSingle, setPriceSingle] = useState(initialPrices.default || 0);
   const [priceS, setPriceS] = useState(initialPrices.s || 0);
@@ -61,15 +61,15 @@ export default function ItemForm({ item, categories, onClose, onSave }) {
     }
     setTranslating(true);
     try {
-      const translations = await translateMenuItem(displayName, description, 'en');
+      const translations = await translateMenuItem(displayName, description);
       setFormData(prev => ({
         ...prev,
         translations: {
           ...prev.translations,
-          en: { name: displayName, description },
+          sq: { name: displayName, description },
+          en: translations.en,
           it: translations.it,
           es: translations.es,
-          al: translations.al
         }
       }));
     } catch (err) {
@@ -101,7 +101,7 @@ export default function ItemForm({ item, categories, onClose, onSave }) {
     setSaving(true);
 
     try {
-      const finalPrices = priceType === 'single' 
+      const finalPrices = priceType === 'single'
         ? { default: Number(priceSingle) }
         : { s: Number(priceS), m: Number(priceM), l: Number(priceL) };
 
@@ -116,7 +116,7 @@ export default function ItemForm({ item, categories, onClose, onSave }) {
         sort_order: parseInt(formData.sort_order, 10) || 0,
         translations: {
           ...formData.translations,
-          en: { name: displayName, description }
+          sq: { name: displayName, description }
         },
         updated_at: new Date().toISOString()
       };
@@ -140,13 +140,13 @@ export default function ItemForm({ item, categories, onClose, onSave }) {
           .from('menu_items')
           .update(payload)
           .eq('id', item.id);
-          
+
         if (error) throw error;
       } else {
         const { error } = await supabase
           .from('menu_items')
           .insert([payload]);
-          
+
         if (error) throw error;
       }
 
@@ -160,7 +160,7 @@ export default function ItemForm({ item, categories, onClose, onSave }) {
   return (
     <div className="fixed inset-0 bg-warm-900/40 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
       <div className="bg-white rounded-2xl w-full max-w-[500px] max-h-[90vh] overflow-hidden flex flex-col font-sans shadow-2xl border border-warm-200">
-        
+
         {/* Header */}
         <div className="p-[20px_24px_16px] border-b border-warm-200 flex items-center justify-between shrink-0 bg-warm-50">
           <div className="text-[16px] font-bold text-warm-900">{isEditing ? 'Edit dish' : 'Add new dish'}</div>
@@ -168,14 +168,14 @@ export default function ItemForm({ item, categories, onClose, onSave }) {
             ✕
           </button>
         </div>
-        
+
         {/* Body */}
         <div className="p-[20px_24px] flex flex-col gap-5 overflow-y-auto">
-          
+
           <div className="flex flex-col gap-1.5">
-            <label className="text-[12px] font-semibold text-warm-500 uppercase tracking-wider">Display name (English)</label>
-            <input 
-              type="text" 
+            <label className="text-[12px] font-semibold text-warm-500 uppercase tracking-wider">Display name (Albanian)</label>
+            <input
+              type="text"
               className="px-3.5 py-2.5 rounded-lg border border-warm-200 text-[13.5px] bg-white text-warm-900 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all"
               placeholder="e.g. Margherita"
               value={displayName}
@@ -184,10 +184,10 @@ export default function ItemForm({ item, categories, onClose, onSave }) {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-[12px] font-semibold text-warm-500 uppercase tracking-wider">Description (English)</label>
-            <textarea 
+            <label className="text-[12px] font-semibold text-warm-500 uppercase tracking-wider">Description (Albanian)</label>
+            <textarea
               className="px-3.5 py-2.5 rounded-lg border border-warm-200 text-[13.5px] bg-white text-warm-900 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all resize-none h-20"
-              placeholder="e.g. Tomato sauce, mozzarella, fresh basil"
+              placeholder="Përshkrim në shqip..."
               value={description}
               onChange={e => setDescription(e.target.value)}
             />
@@ -196,10 +196,10 @@ export default function ItemForm({ item, categories, onClose, onSave }) {
           {/* Translations (Gemini) */}
           <div className="bg-brand-50 rounded-lg p-3 border border-brand-100 flex flex-col gap-2">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-semibold text-brand-600 uppercase tracking-wider">Translations (IT, ES, AL)</span>
+              <span className="text-[12px] font-semibold text-brand-600 uppercase tracking-wider">Translations (EN, IT, ES)</span>
               {isGeminiConfigured() && (
-                <button 
-                  type="button" 
+                <button
+                  type="button"
                   onClick={handleAutoTranslate}
                   disabled={translating}
                   className="text-[11px] font-semibold bg-white border border-brand-200 text-brand-600 px-2.5 py-1 rounded-md shadow-sm hover:bg-brand-50 disabled:opacity-50 transition-colors cursor-pointer"
@@ -208,32 +208,32 @@ export default function ItemForm({ item, categories, onClose, onSave }) {
                 </button>
               )}
             </div>
-            {formData.translations?.it?.name && (
-              <div className="text-[12px] text-warm-600">
-                <div>🇮🇹 {formData.translations.it.name}</div>
-                {formData.translations?.es?.name && <div>🇪🇸 {formData.translations.es.name}</div>}
-                {formData.translations?.al?.name && <div>🇦🇱 {formData.translations.al.name}</div>}
+            {formData.translations?.en?.name && (
+              <div className="text-[12px] text-warm-600 flex flex-col gap-1">
+                <div>🇬🇧 {formData.translations.en.name}{formData.translations.en.description ? ` — ${formData.translations.en.description}` : ''}</div>
+                {formData.translations?.it?.name && <div>🇮🇹 {formData.translations.it.name}{formData.translations.it.description ? ` — ${formData.translations.it.description}` : ''}</div>}
+                {formData.translations?.es?.name && <div>🇪🇸 {formData.translations.es.name}{formData.translations.es.description ? ` — ${formData.translations.es.description}` : ''}</div>}
               </div>
             )}
           </div>
 
           <div className="flex flex-col gap-1.5">
             <label className="text-[12px] font-semibold text-warm-500 uppercase tracking-wider">Slug (auto-generated)</label>
-            <input 
-              type="text" 
+            <input
+              type="text"
               required
               className="px-3.5 py-2.5 rounded-lg border border-warm-200 text-[13px] bg-warm-50 text-warm-600 font-mono focus:outline-none focus:border-brand-500 focus:bg-white transition-all"
               value={formData.slug}
-              onChange={e => setFormData({...formData, slug: e.target.value})}
+              onChange={e => setFormData({ ...formData, slug: e.target.value })}
             />
           </div>
 
           <div className="flex flex-col gap-1.5">
             <label className="text-[12px] font-semibold text-warm-500 uppercase tracking-wider">Category</label>
-            <select 
+            <select
               className="px-3.5 py-2.5 rounded-lg border border-warm-200 text-[13.5px] bg-white text-warm-900 focus:outline-none focus:border-brand-500 transition-all cursor-pointer"
               value={formData.category_id}
-              onChange={e => setFormData({...formData, category_id: e.target.value})}
+              onChange={e => setFormData({ ...formData, category_id: e.target.value })}
             >
               {categories.map(c => <option key={c.id} value={c.id}>{c.emoji || '🍕'} {c.id}</option>)}
             </select>
@@ -242,21 +242,19 @@ export default function ItemForm({ item, categories, onClose, onSave }) {
           <div className="flex flex-col gap-1.5">
             <label className="text-[12px] font-semibold text-warm-500 uppercase tracking-wider">Pricing</label>
             <div className="flex gap-1.5 mb-2">
-              <button 
+              <button
                 type="button"
                 onClick={() => setPriceType('single')}
-                className={`px-4 py-1.5 rounded-full text-[12px] font-medium border transition-colors cursor-pointer ${
-                  priceType === 'single' ? 'bg-warm-900 text-white border-warm-900 shadow-sm' : 'bg-white text-warm-600 border-warm-200 hover:bg-warm-50'
-                }`}
+                className={`px-4 py-1.5 rounded-full text-[12px] font-medium border transition-colors cursor-pointer ${priceType === 'single' ? 'bg-warm-900 text-white border-warm-900 shadow-sm' : 'bg-white text-warm-600 border-warm-200 hover:bg-warm-50'
+                  }`}
               >
                 Single price
               </button>
-              <button 
+              <button
                 type="button"
                 onClick={() => setPriceType('sizes')}
-                className={`px-4 py-1.5 rounded-full text-[12px] font-medium border transition-colors cursor-pointer ${
-                  priceType === 'sizes' ? 'bg-warm-900 text-white border-warm-900 shadow-sm' : 'bg-white text-warm-600 border-warm-200 hover:bg-warm-50'
-                }`}
+                className={`px-4 py-1.5 rounded-full text-[12px] font-medium border transition-colors cursor-pointer ${priceType === 'sizes' ? 'bg-warm-900 text-white border-warm-900 shadow-sm' : 'bg-white text-warm-600 border-warm-200 hover:bg-warm-50'
+                  }`}
               >
                 Small / Medium / Large
               </button>
@@ -295,7 +293,7 @@ export default function ItemForm({ item, categories, onClose, onSave }) {
               {formData.image_url ? (
                 <div className="relative w-16 h-16 rounded-lg overflow-hidden border border-warm-200 shadow-sm shrink-0">
                   <img src={formData.image_url} alt="" className="w-full h-full object-cover" />
-                  <button type="button" onClick={() => setFormData({...formData, image_url: ''})} className="absolute top-1 right-1 bg-white/80 text-red-600 rounded-full w-5 h-5 flex items-center justify-center text-xs cursor-pointer border-none shadow-sm hover:bg-white">✕</button>
+                  <button type="button" onClick={() => setFormData({ ...formData, image_url: '' })} className="absolute top-1 right-1 bg-white/80 text-red-600 rounded-full w-5 h-5 flex items-center justify-center text-xs cursor-pointer border-none shadow-sm hover:bg-white">✕</button>
                 </div>
               ) : (
                 <div className="w-16 h-16 rounded-lg bg-warm-50 border border-warm-200 border-dashed flex items-center justify-center text-warm-400 shrink-0">
@@ -303,8 +301,8 @@ export default function ItemForm({ item, categories, onClose, onSave }) {
                 </div>
               )}
               <div className="flex-1">
-                <input 
-                  type="file" 
+                <input
+                  type="file"
                   accept="image/jpeg,image/png,image/webp,image/avif"
                   onChange={handleImageUpload}
                   disabled={uploading}
@@ -318,21 +316,19 @@ export default function ItemForm({ item, categories, onClose, onSave }) {
           <div className="flex flex-col gap-1.5">
             <label className="text-[12px] font-semibold text-warm-500 uppercase tracking-wider">Tags</label>
             <div className="flex gap-2">
-              <button 
-                type="button" 
+              <button
+                type="button"
                 onClick={() => toggleTag('vegetarian')}
-                className={`text-[12px] px-3.5 py-1.5 rounded-full font-semibold border transition-colors cursor-pointer ${
-                  formData.tags.includes('vegetarian') ? 'bg-emerald-50 text-emerald-700 border-emerald-200 shadow-sm' : 'bg-white text-warm-500 border-warm-200 hover:bg-warm-50'
-                }`}
+                className={`text-[12px] px-3.5 py-1.5 rounded-full font-semibold border transition-colors cursor-pointer ${formData.tags.includes('vegetarian') ? 'bg-emerald-50 text-emerald-700 border-emerald-200 shadow-sm' : 'bg-white text-warm-500 border-warm-200 hover:bg-warm-50'
+                  }`}
               >
                 {formData.tags.includes('vegetarian') ? '✓ Vegetarian' : '+ Vegetarian'}
               </button>
-              <button 
-                type="button" 
+              <button
+                type="button"
                 onClick={() => toggleTag('spicy')}
-                className={`text-[12px] px-3.5 py-1.5 rounded-full font-semibold border transition-colors cursor-pointer ${
-                  formData.tags.includes('spicy') ? 'bg-red-50 text-red-700 border-red-200 shadow-sm' : 'bg-white text-warm-500 border-warm-200 hover:bg-warm-50'
-                }`}
+                className={`text-[12px] px-3.5 py-1.5 rounded-full font-semibold border transition-colors cursor-pointer ${formData.tags.includes('spicy') ? 'bg-red-50 text-red-700 border-red-200 shadow-sm' : 'bg-white text-warm-500 border-warm-200 hover:bg-warm-50'
+                  }`}
               >
                 {formData.tags.includes('spicy') ? '✓ Spicy' : '+ Spicy'}
               </button>
@@ -341,28 +337,28 @@ export default function ItemForm({ item, categories, onClose, onSave }) {
 
           <div className="flex flex-col gap-1.5">
             <label className="text-[12px] font-semibold text-warm-500 uppercase tracking-wider">Allergens</label>
-            <input 
-              type="text" 
+            <input
+              type="text"
               className="px-3.5 py-2.5 rounded-lg border border-warm-200 text-[13.5px] bg-white text-warm-900 focus:outline-none focus:border-brand-500 transition-all"
               placeholder="gluten, dairy, nuts"
               value={formData.allergens}
-              onChange={e => setFormData({...formData, allergens: e.target.value})}
+              onChange={e => setFormData({ ...formData, allergens: e.target.value })}
             />
           </div>
 
           <div className="flex gap-6 items-end mt-2">
             <div className="flex flex-col gap-1.5 w-[100px]">
               <label className="text-[12px] font-semibold text-warm-500 uppercase tracking-wider">Sort order</label>
-              <input 
-                type="number" 
+              <input
+                type="number"
                 className="px-3.5 py-2.5 rounded-lg border border-warm-200 text-[13.5px] bg-white text-warm-900 focus:outline-none focus:border-brand-500 transition-all"
                 placeholder="0"
                 value={formData.sort_order}
-                onChange={e => setFormData({...formData, sort_order: e.target.value})}
+                onChange={e => setFormData({ ...formData, sort_order: e.target.value })}
               />
             </div>
 
-            <div className="flex items-center gap-3 pb-2.5 cursor-pointer group" onClick={() => setFormData({...formData, is_available: !formData.is_available})}>
+            <div className="flex items-center gap-3 pb-2.5 cursor-pointer group" onClick={() => setFormData({ ...formData, is_available: !formData.is_available })}>
               <div className={`w-10 h-5.5 rounded-full relative transition-colors shadow-inner ${formData.is_available ? 'bg-emerald-500' : 'bg-warm-300'}`}>
                 <div className={`absolute top-[2px] w-4.5 h-4.5 rounded-full bg-white transition-all shadow-sm ${formData.is_available ? 'left-[20px]' : 'left-[2px]'}`}></div>
               </div>
@@ -374,14 +370,14 @@ export default function ItemForm({ item, categories, onClose, onSave }) {
 
         {/* Footer */}
         <div className="p-[16px_24px] border-t border-warm-200 flex justify-end gap-3 shrink-0 bg-warm-50 rounded-b-2xl">
-          <button 
-            type="button" 
+          <button
+            type="button"
             onClick={onClose}
             className="px-5 py-2 rounded-lg border border-warm-300 bg-white text-[13.5px] font-medium text-warm-700 cursor-pointer hover:bg-warm-100 transition-all shadow-sm"
           >
             Cancel
           </button>
-          <button 
+          <button
             type="button"
             onClick={handleSubmit}
             disabled={saving || uploading || translating}

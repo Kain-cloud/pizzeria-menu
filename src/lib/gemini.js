@@ -19,18 +19,17 @@ async function callGemini(contents) {
 
 /**
  * Translate a menu item's name and description into target languages.
- * Returns { it: { name, description }, es: { name, description }, al: { name, description } }
+ * Returns { en: { name, description }, it: { name, description }, es: { name, description } }
  */
-export async function translateMenuItem(name, description, sourceLang = 'en') {
-  const prompt = `Translate this restaurant menu item accurately. Keep it natural and appetizing.
+export async function translateMenuItem(name, description, sourceLang = 'sq') {
+  const prompt = `Translate this Albanian restaurant menu item accurately into English, Italian, and Spanish. Keep it natural and appetizing.
 Return ONLY valid JSON, no markdown fences.
 
 Source (${sourceLang}):
 Name: "${name}"
 Description: "${description}"
 
-Return this exact JSON structure:
-{"it":{"name":"...","description":"..."},"es":{"name":"...","description":"..."},"al":{"name":"...","description":"..."}}`;
+Return this exact JSON structure:\n{"en":{"name":"...","description":"..."},"it":{"name":"...","description":"..."},"es":{"name":"...","description":"..."}}`;
 
   const text = await callGemini([{ role: 'user', parts: [{ text: prompt }] }]);
 
@@ -50,7 +49,7 @@ Return this exact JSON structure:
 export async function chatWithMenu(messages, menuContext) {
   const menuSummary = menuContext.items.map(item => {
     const prices = Object.entries(item.prices || {})
-      .map(([k, v]) => k === 'default' ? `${v}L` : `${k.toUpperCase()}: ${v}L`)
+      .map(([k, v]) => k === 'default' ? `${v} L` : `${k.toUpperCase()}: ${v} L`)
       .join(', ');
     const name = item.translations?.en?.name || item.slug.replace(/_/g, ' ');
     const desc = item.translations?.en?.description || '';
@@ -66,7 +65,7 @@ ${menuSummary}`;
 
   const contents = [
     { role: 'user', parts: [{ text: systemPrompt }] },
-    { role: 'model', parts: [{ text: 'Understood! I\'m ready to help customers with the Pizzeria Ardi menu.' }] },
+    { role: 'model', parts: [{ text: "Understood! I'm ready to help customers with the Pizzeria Ardi menu." }] },
     ...messages.map(m => ({
       role: m.role === 'user' ? 'user' : 'model',
       parts: [{ text: m.text }],
