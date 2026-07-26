@@ -1,80 +1,35 @@
-const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
-const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
-
-async function callGemini(contents) {
-  const res = await fetch(`${GEMINI_URL}?key=${GEMINI_API_KEY}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ contents }),
-  });
-
-  if (!res.ok) {
-    const err = await res.text();
-    throw new Error(`Gemini API error: ${err}`);
-  }
-
-  const data = await res.json();
-  return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-}
+import { supabase } from './supabase';
 
 /**
  * Translate a menu item's name and description into target languages.
+ * Calls the server-side /api/translate Pages Function — the Gemini key
+ * never reaches the browser.
  * Returns { en: { name, description }, it: { name, description }, es: { name, description } }
  */
 export async function translateMenuItem(name, description, sourceLang = 'sq') {
-  const prompt = `Translate this Albanian restaurant menu item accurately into English, Italian, and Spanish. Keep it natural and appetizing.
-Return ONLY valid JSON, no markdown fences.
-
-Source (${sourceLang}):
-Name: "${name}"
-Description: "${description}"
-
-Return this exact JSON structure:\n{"en":{"name":"...","description":"..."},"it":{"name":"...","description":"..."},"es":{"name":"...","description":"..."}}`;
-
-  const text = await callGemini([{ role: 'user', parts: [{ text: prompt }] }]);
-
-  try {
-    const cleaned = text.replace(/```json\s*/g, '').replace(/```\s*/g, '').trim();
-    return JSON.parse(cleaned);
-  } catch {
-    throw new Error('Failed to parse translation response');
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) {
+    throw new Error('Your session expired — please log in again.');
   }
-}
 
-/**
- * Chat with Gemini about the menu.
- * @param {Array} messages - [{ role: 'user'|'model', text }]
- * @param {Object} menuContext - { items, categories }
- */
-export async function chatWithMenu(messages, menuContext) {
-  const menuSummary = menuContext.items.map(item => {
-    const prices = Object.entries(item.prices || {})
-      .map(([k, v]) => k === 'default' ? `${v} L` : `${k.toUpperCase()}: ${v} L`)
-      .join(', ');
-    const name = item.translations?.en?.name || item.slug.replace(/_/g, ' ');
-    const desc = item.translations?.en?.description || '';
-    const allergens = item.allergens?.length ? `Allergens: ${item.allergens.join(', ')}` : '';
-    const tags = item.tags?.length ? `Tags: ${item.tags.join(', ')}` : '';
-    return `- ${name}: ${desc} | ${prices} ${allergens} ${tags}`.trim();
-  }).join('\n');
+  const res = await fetch('/api/translate', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${session.access_token}`,
+    },
+    body: JSON.stringify({ name, description, sourceLang }),
+  });
 
-  const systemPrompt = `You are the friendly digital assistant for Pizzeria Ardi in Durrës, Albania. Help customers explore the menu, answer questions about dishes, allergens, and give recommendations. Be warm, concise (2-3 sentences max), and helpful. Respond in the same language the customer uses. If asked about things unrelated to the restaurant or menu, politely redirect.
+  if (!res.ok) {
+    if (res.status === 503) {
+      throw new Error("Auto-translate isn't set up yet — ask your administrator, or fill in translations manually.");
+    }
+    if (res.status === 401) {
+      throw new Error('Your session expired — please log in again.');
+    }
+    throw new Error('Translation failed — please try again in a moment.');
+  }
 
-Current menu:
-${menuSummary}`;
-
-  const contents = [
-    { role: 'user', parts: [{ text: systemPrompt }] },
-    { role: 'model', parts: [{ text: "Understood! I'm ready to help customers with the Pizzeria Ardi menu." }] },
-    ...messages.map(m => ({
-      role: m.role === 'user' ? 'user' : 'model',
-      parts: [{ text: m.text }],
-    })),
-  ];
-
-  return await callGemini(contents);
-}
-
-export function isGeminiConfigured() {
-  return !!GEMINI_API_KEY;
+  return res.json();
 }

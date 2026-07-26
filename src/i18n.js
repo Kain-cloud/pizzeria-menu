@@ -7,13 +7,14 @@ i18n
   .use(initReactI18next)
   .init({
     backend: { loadPath: '/locales/{{lng}}/translation.json' },
-    lng: localStorage.getItem('lang') || 'en',
+    lng: localStorage.getItem('lang') || 'sq',
     fallbackLng: 'en',
     interpolation: { escapeValue: false },
   });
 
 i18n.on('languageChanged', (lng) => {
   localStorage.setItem('lang', lng);
+  document.documentElement.lang = lng;
 });
 
 export default i18n;

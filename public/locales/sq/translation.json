@@ -1,0 +1,55 @@
+{
+  "app": { "title": "Mirë se vini", "subtitle": "Pizzeria Ardi" },
+  "nav": { "search": "Kërko pjata…" },
+  "categories": {
+    "pizza": "Pica",
+    "kalcone": "Kalcone",
+    "spageti": "Spageti",
+    "rizoto": "Rizoto",
+    "krepa": "Krepa",
+    "sallata": "Sallata",
+    "pije": "Pije"
+  },
+  "menu": {
+    "margherita": {
+      "name": "Margherita",
+      "description": "Salcë domatesh, mocarela, borzilok i freskët"
+    },
+    "penne": {
+      "name": "Penne",
+      "description": "Pasta penne klasike me salcën që zgjidhni ju"
+    },
+    "spaghetti": {
+      "name": "Spaghetti",
+      "description": "Spageti tradicionale me salcën tonë speciale"
+    }
+  },
+  "dish": {
+    "sizes": { "s": "E vogël", "m": "Mesatare", "l": "E madhe", "default": "Çmimi" },
+    "unavailable": "Momentalisht jo e disponueshme",
+    "allergens": "Alergjenët"
+  },
+  "search": {
+    "resultsFor": "Rezultate për \"{{query}}\"",
+    "noResults": "Nuk u gjet asnjë pjatë për \"{{query}}\""
+  },
+  "offline": {
+    "stale": "Jeni offline — po shfaqet menuja e ruajtur (mund të jetë e vjetëruar)",
+    "noCache": "Jeni offline dhe nuk ka menu të ruajtur"
+  },
+  "admin": {
+    "login": "Hyrja e administratorit",
+    "save": "Ruaj",
+    "delete": "Fshi",
+    "confirmDelete": "Shkruaj DELETE për të konfirmuar",
+    "confirmDeleteMany": "Po fshin {{count}} elemente. Shkruaj DELETE për të konfirmuar."
+  },
+  "footer": {
+    "address": "Lagja 4, Rr. \"EGNATIA\", Durrës",
+    "hours": "Hapur çdo ditë 10:00–24:00",
+    "phone": "067 26 06 767"
+  },
+  "empty": {
+    "category": "Nuk ka pjata në këtë kategori."
+  }
+}

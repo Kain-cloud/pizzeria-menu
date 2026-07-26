@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { uploadImage, deleteImage } from '../lib/storage';
-import { translateMenuItem, isGeminiConfigured } from '../lib/gemini';
+import { translateMenuItem } from '../lib/gemini';
 
 export default function ItemForm({ item, categories, onClose, onSave }) {
   const isEditing = !!item;
@@ -73,7 +73,7 @@ export default function ItemForm({ item, categories, onClose, onSave }) {
         }
       }));
     } catch (err) {
-      alert("Translation failed: " + err.message);
+      alert(err.message);
     } finally {
       setTranslating(false);
     }
@@ -197,16 +197,14 @@ export default function ItemForm({ item, categories, onClose, onSave }) {
           <div className="bg-brand-50 rounded-lg p-3 border border-brand-100 flex flex-col gap-2">
             <div className="flex items-center justify-between">
               <span className="text-[12px] font-semibold text-brand-600 uppercase tracking-wider">Translations (EN, IT, ES)</span>
-              {isGeminiConfigured() && (
-                <button
-                  type="button"
-                  onClick={handleAutoTranslate}
-                  disabled={translating}
-                  className="text-[11px] font-semibold bg-white border border-brand-200 text-brand-600 px-2.5 py-1 rounded-md shadow-sm hover:bg-brand-50 disabled:opacity-50 transition-colors cursor-pointer"
-                >
-                  {translating ? 'Translating...' : '✨ Auto-translate'}
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={handleAutoTranslate}
+                disabled={translating}
+                className="text-[11px] font-semibold bg-white border border-brand-200 text-brand-600 px-2.5 py-1 rounded-md shadow-sm hover:bg-brand-50 disabled:opacity-50 transition-colors cursor-pointer"
+              >
+                {translating ? 'Translating...' : '✨ Auto-translate'}
+              </button>
             </div>
             {formData.translations?.en?.name && (
               <div className="text-[12px] text-warm-600 flex flex-col gap-1">

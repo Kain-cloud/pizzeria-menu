@@ -3,12 +3,12 @@
   "nav": { "search": "Cerca piatti…" },
   "categories": {
     "pizza": "Pizza",
-    "pasta": "Pasta e Risotto",
+    "kalcone": "Calzone",
+    "spageti": "Spaghetti",
     "rizoto": "Risotto",
     "krepa": "Crêpe",
-    "salads": "Insalate",
-    "desserts": "Dolci",
-    "drinks": "Bevande"
+    "sallata": "Insalate",
+    "pije": "Bevande"
   },
   "menu": {
     "margherita": {
@@ -48,12 +48,6 @@
     "address": "Lagja 4, Rr. \"EGNATIA\", Durrës",
     "hours": "Aperto tutti i giorni 10:00–24:00",
     "phone": "067 26 06 767"
-  },
-  "chat": {
-    "title": "Chiedi del menu",
-    "placeholder": "Scrivi un messaggio…",
-    "greeting": "Ciao! Posso aiutarti a scegliere dal nostro menu. Chiedimi dei piatti, allergeni o consigli!",
-    "error": "Mi dispiace, qualcosa è andato storto. Riprova."
   },
   "empty": {
     "category": "Nessun piatto disponibile in questa categoria."

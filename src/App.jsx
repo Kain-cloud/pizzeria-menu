@@ -11,7 +11,6 @@ import CategoryNav from './components/CategoryNav';
 import MenuList from './components/MenuList';
 import OfflineBanner from './components/OfflineBanner';
 import ErrorBoundary from './components/ErrorBoundary';
-import ChatBot from './components/ChatBot';
 
 import AdminLogin from './admin/AdminLogin';
 import AdminPanel from './admin/AdminPanel';
@@ -141,12 +140,12 @@ function App() {
             <p className="text-[13px] font-medium text-warm-400 mt-1.5">{t('app.subtitle', 'Pizzeria Ardi · Durrës')}</p>
           </div>
           <div className="flex items-center gap-1 bg-warm-100 rounded-full p-1 shadow-inner border border-warm-200/50">
-            {['en', 'it', 'es'].map(lang => (
+            {['sq', 'en', 'it', 'es'].map(lang => (
               <button
                 key={lang}
                 onClick={() => i18n.changeLanguage(lang)}
                 className={`px-3 py-1.5 rounded-full text-xs font-bold tracking-wider cursor-pointer transition-all border-none ${
-                  i18n.language === lang || (lang === 'en' && !i18n.language)
+                  i18n.language === lang || (lang === 'sq' && !i18n.language)
                     ? 'bg-white text-brand-500 shadow-sm'
                     : 'bg-transparent text-warm-500 hover:text-warm-700 hover:bg-warm-200/50'
                 }`}
@@ -172,8 +171,6 @@ function App() {
         <p><strong className="text-white tracking-wide">{t('footer.address')}</strong></p>
         <p className="text-warm-300 tracking-wide">{t('footer.phone')} &nbsp;&middot;&nbsp; {t('footer.hours')}</p>
       </footer>
-
-      <ChatBot />
     </div>
   );
 }
