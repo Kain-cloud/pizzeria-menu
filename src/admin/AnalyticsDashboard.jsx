@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { fetchAnalytics } from '../lib/analytics';
 
 export default function AnalyticsDashboard({ categories }) {
+  const { t } = useTranslation();
   const [data, setData] = useState({ views: [], totalViews: 0 });
   const [loading, setLoading] = useState(true);
 
@@ -20,7 +22,7 @@ export default function AnalyticsDashboard({ categories }) {
     }
   }
 
-  if (loading) return <div className="p-8 text-warm-500">Loading analytics...</div>;
+  if (loading) return <div className="p-8 text-warm-500">{t('admin.loading')}</div>;
 
   // Aggregate by Category
   const catCounts = {};
@@ -39,15 +41,15 @@ export default function AnalyticsDashboard({ categories }) {
     <div className="flex flex-col gap-6 max-w-4xl">
       <div className="grid grid-cols-3 gap-4">
         <div className="bg-white rounded-xl border border-warm-200 p-5 shadow-sm">
-          <div className="text-[11px] text-warm-400 uppercase tracking-wider font-semibold">Total Views (7d)</div>
+          <div className="text-[11px] text-warm-400 uppercase tracking-wider font-semibold">{t('analytics.totalViews')}</div>
           <div className="text-3xl font-bold text-warm-800 mt-2">{data.totalViews}</div>
         </div>
       </div>
 
       <div className="bg-white rounded-xl border border-warm-200 p-5 shadow-sm">
-        <h3 className="text-sm font-semibold text-warm-800 mb-4">Views by Category</h3>
+        <h3 className="text-sm font-semibold text-warm-800 mb-4">{t('analytics.viewsByCategory')}</h3>
         {catData.length === 0 ? (
-          <div className="text-sm text-warm-400">No data available yet.</div>
+          <div className="text-sm text-warm-400">{t('analytics.noData')}</div>
         ) : (
           <div className="flex flex-col gap-3">
             {catData.map(c => (

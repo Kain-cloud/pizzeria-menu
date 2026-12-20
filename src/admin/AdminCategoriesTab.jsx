@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 export default function AdminCategoriesTab({ 
   categories, 
@@ -8,12 +9,13 @@ export default function AdminCategoriesTab({
   onDelete, 
   onReorder 
 }) {
+  const { t } = useTranslation();
   const [draggedId, setDraggedId] = React.useState(null);
 
   return (
     <>
       <div className="flex items-center justify-between mb-4">
-        <div className="text-[13px] text-warm-500">Drag and drop to reorder categories.</div>
+        <div className="text-[13px] text-warm-500">{t('admin.dragReorder')}</div>
       </div>
 
       <div className="flex flex-col gap-3">
@@ -57,12 +59,12 @@ export default function AdminCategoriesTab({
               <div className="flex-1">
                 <div className="flex items-center gap-2">
                   <h3 className="text-[15px] font-semibold text-warm-900 capitalize">{cat.id.replace(/_/g, ' ')}</h3>
-                  {isHidden && <span className="text-[10px] px-1.5 py-0.5 rounded bg-red-50 text-red-700 font-bold tracking-wider">HIDDEN</span>}
+                  {isHidden && <span className="text-[10px] px-1.5 py-0.5 rounded bg-red-50 text-red-700 font-bold tracking-wider">{t('admin.hiddenLabel')}</span>}
                 </div>
                 <div className="text-[12px] text-warm-500 mt-1 flex gap-3 font-medium">
-                  <span>Order: {idx + 1}</span>
+                  <span>{t('table.order')}: {idx + 1}</span>
                   <span className="text-warm-300">|</span>
-                  <span>{itemCount} items</span>
+                  <span>{itemCount} {itemCount === 1 ? t('table.item') : t('table.items')}</span>
                 </div>
               </div>
 
@@ -72,7 +74,7 @@ export default function AdminCategoriesTab({
                   onClick={() => onToggleStatus(cat)}
                 >
                   <span className="text-[12px] text-warm-500 font-semibold uppercase tracking-wide group-hover:text-warm-700 transition-colors">
-                    Visible
+                    {t('admin.visible')}
                   </span>
                   <div className={`w-9 h-5 rounded-full relative transition-colors toggle-track ${!isHidden ? 'bg-emerald-500' : 'bg-warm-300'}`}>
                     <div className={`absolute top-[2px] w-4 h-4 rounded-full bg-white shadow-sm toggle-thumb ${!isHidden ? 'left-[18px]' : 'left-[2px]'}`}></div>
@@ -86,12 +88,12 @@ export default function AdminCategoriesTab({
                     onClick={() => onEdit(cat)}
                     className="text-[12px] px-3 py-1.5 rounded-md bg-white border border-warm-200 text-warm-700 font-medium cursor-pointer hover:bg-warm-50 hover:border-warm-300 transition-all shadow-sm"
                   >
-                    Edit
+                    {t('action.edit')}
                   </button>
                   <button 
                     onClick={() => {
                       if (itemCount > 0) {
-                        alert(`Cannot delete — move or delete the ${itemCount} items in this category first.`);
+                        alert(`${t('admin.cannotDelete', { count: itemCount })}`);
                       } else {
                         onDelete(cat);
                       }
@@ -102,7 +104,7 @@ export default function AdminCategoriesTab({
                         : 'bg-white border-red-200 text-red-600 cursor-pointer hover:bg-red-50'
                     }`}
                   >
-                    Delete
+                    {t('action.delete')}
                   </button>
                 </div>
               </div>
@@ -110,7 +112,7 @@ export default function AdminCategoriesTab({
           );
         })}
         {categories.length === 0 && (
-          <div className="text-center p-8 text-warm-500 text-sm">No categories found.</div>
+          <div className="text-center p-8 text-warm-500 text-sm">{t('admin.noCategories')}</div>
         )}
       </div>
     </>

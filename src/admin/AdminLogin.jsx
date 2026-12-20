@@ -31,8 +31,8 @@ export default function AdminLogin({ onLogin }) {
     <div className="min-h-screen flex items-center justify-center bg-warm-50 px-4 font-sans">
       <div className="max-w-[400px] w-full bg-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-warm-200 p-8">
         <div className="text-center mb-8">
-          <h2 className="text-2xl font-bold text-warm-900 tracking-tight">{t('admin.login', 'Admin Login')}</h2>
-          <p className="text-warm-500 text-sm mt-1">Pizzeria Ardi Management</p>
+          <h2 className="text-2xl font-bold text-warm-900 tracking-tight">{t('login.title')}</h2>
+          <p className="text-warm-500 text-sm mt-1">{t('login.subtitle')}</p>
         </div>
         
         {error && (
@@ -43,7 +43,7 @@ export default function AdminLogin({ onLogin }) {
 
         <form onSubmit={handleLogin} className="flex flex-col gap-5">
           <div className="flex flex-col gap-1.5">
-            <label className="text-[12px] font-semibold text-warm-600 uppercase tracking-wider">Email</label>
+            <label className="text-[12px] font-semibold text-warm-600 uppercase tracking-wider">{t('login.email')}</label>
             <input
               type="email"
               value={email}
@@ -54,7 +54,7 @@ export default function AdminLogin({ onLogin }) {
           </div>
           
           <div className="flex flex-col gap-1.5">
-            <label className="text-[12px] font-semibold text-warm-600 uppercase tracking-wider">Password</label>
+            <label className="text-[12px] font-semibold text-warm-600 uppercase tracking-wider">{t('login.password')}</label>
             <input
               type="password"
               value={password}
@@ -69,7 +69,7 @@ export default function AdminLogin({ onLogin }) {
             disabled={loading}
             className="w-full bg-brand-500 text-white font-semibold py-2.5 px-4 rounded-lg hover:bg-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-500/20 disabled:opacity-50 transition-all shadow-sm mt-2 border-none cursor-pointer"
           >
-            {loading ? 'Authenticating...' : t('admin.login', 'Login')}
+            {loading ? t('login.authenticating') : t('login.button')}
           </button>
         </form>
       </div>

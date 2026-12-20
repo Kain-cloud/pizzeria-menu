@@ -145,7 +145,7 @@ function App() {
                 key={lang}
                 onClick={() => i18n.changeLanguage(lang)}
                 className={`px-3 py-1.5 rounded-full text-xs font-bold tracking-wider cursor-pointer transition-all border-none ${
-                  i18n.language === lang || (lang === 'sq' && !i18n.language)
+                  i18n.language === lang
                     ? 'bg-white text-brand-500 shadow-sm'
                     : 'bg-transparent text-warm-500 hover:text-warm-700 hover:bg-warm-200/50'
                 }`}
@@ -171,6 +171,7 @@ function App() {
         <p><strong className="text-white tracking-wide">{t('footer.address')}</strong></p>
         <p className="text-warm-300 tracking-wide">{t('footer.phone')} &nbsp;&middot;&nbsp; {t('footer.hours')}</p>
       </footer>
+
     </div>
   );
 }

@@ -1,19 +1,21 @@
 import React, { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 export default function AdminItemsTab({ items, categories, onToggleStatus, onEdit, onDelete }) {
-  const [filterCat, setFilterCat] = useState('All');
-  const [filterAvail, setFilterAvail] = useState('All');
+  const { t } = useTranslation();
+  const [filterCat, setFilterCat] = useState(t('admin.all'));
+  const [filterAvail, setFilterAvail] = useState(t('admin.all'));
 
   const filteredItems = useMemo(() => {
     return items.filter(item => {
-      const matchCat = filterCat === 'All' || item.category_id === filterCat;
+      const matchCat = filterCat === t('admin.all') || item.category_id === filterCat;
       const matchAvail = 
-        filterAvail === 'All' ? true :
-        filterAvail === 'Available' ? item.is_available :
+        filterAvail === t('admin.all') ? true :
+        filterAvail === t('admin.available') ? item.is_available :
         !item.is_available;
       return matchCat && matchAvail;
     });
-  }, [items, filterCat, filterAvail]);
+  }, [items, filterCat, filterAvail, t('admin.all'), t('admin.available')]);
 
   const stats = useMemo(() => {
     const total = items.length;
@@ -25,45 +27,51 @@ export default function AdminItemsTab({ items, categories, onToggleStatus, onEdi
   return (
     <>
       <div className="grid grid-cols-3 gap-4 mb-6 shrink-0">
-        <StatCard title="Total dishes" value={stats.total} sub={`${stats.cats} categories`} />
-        <StatCard title="Available now" value={stats.avail} sub={`${stats.hidden} hidden`} />
-        <StatCard title="Status" value="Live" sub="Syncing" />
+        <StatCard title={t('admin.totalDishes')} value={stats.total} sub={`${stats.cats} ${t('admin.categories').toLowerCase()}`} />
+        <StatCard title={t('admin.availableNow')} value={stats.avail} sub={`${stats.hidden} ${t('admin.hidden')}`} />
+        <StatCard title={t('admin.statusLive')} value={t('admin.live')} sub={t('admin.syncing')} />
       </div>
 
       <div className="mb-5 space-y-3">
         <div className="flex gap-2 items-center text-[13px] flex-wrap">
-          <span className="text-warm-500 w-[70px] font-medium">Category:</span>
-          {['All', ...categories.map(c => c.id)].map(cat => (
-            <button
-              key={cat}
-              onClick={() => setFilterCat(cat)}
-              className={`px-3 py-1.5 rounded-lg border transition-all ${filterCat === cat ? 'bg-warm-800 text-white border-warm-800' : 'bg-white text-warm-600 border-warm-200 hover:bg-warm-50 hover:border-warm-300'}`}
-            >
-              {cat}
-            </button>
-          ))}
+          <span className="text-warm-500 w-[70px] font-medium">{t('admin.filterCategory')}:</span>
+          {['All', ...categories.map(c => c.id)].map(cat => {
+            const label = cat === 'All' ? t('admin.all') : cat;
+            return (
+              <button
+                key={cat}
+                onClick={() => setFilterCat(cat)}
+                className={`px-3 py-1.5 rounded-lg border transition-all ${filterCat === cat ? 'bg-warm-800 text-white border-warm-800' : 'bg-white text-warm-600 border-warm-200 hover:bg-warm-50 hover:border-warm-300'}`}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
         <div className="flex gap-2 items-center text-[13px]">
-          <span className="text-warm-500 w-[70px] font-medium">Status:</span>
-          {['All', 'Available', 'Hidden'].map(av => (
-            <button
-              key={av}
-              onClick={() => setFilterAvail(av)}
-              className={`px-3 py-1.5 rounded-lg border transition-all ${filterAvail === av ? 'bg-warm-800 text-white border-warm-800' : 'bg-white text-warm-600 border-warm-200 hover:bg-warm-50 hover:border-warm-300'}`}
-            >
-              {av}
-            </button>
-          ))}
+          <span className="text-warm-500 w-[70px] font-medium">{t('admin.filterStatus')}:</span>
+          {['All', 'Available', 'Hidden'].map(av => {
+            const label = av === 'All' ? t('admin.all') : av === 'Available' ? t('admin.available') : t('admin.hiddenLabel');
+            return (
+              <button
+                key={av}
+                onClick={() => setFilterAvail(av)}
+                className={`px-3 py-1.5 rounded-lg border transition-all ${filterAvail === av ? 'bg-warm-800 text-white border-warm-800' : 'bg-white text-warm-600 border-warm-200 hover:bg-warm-50 hover:border-warm-300'}`}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
       <div className="bg-white rounded-xl border border-warm-200 overflow-hidden shadow-sm">
         <div className="grid grid-cols-[60px_1fr_140px_160px_140px] p-[12px_16px] bg-warm-50 border-b border-warm-200 text-[11px] font-semibold text-warm-500 uppercase tracking-wider">
-          <span>Status</span>
-          <span>Dish</span>
-          <span>Category</span>
-          <span>Prices</span>
-          <span className="text-right">Actions</span>
+          <span>{t('table.status')}</span>
+          <span>{t('table.dish')}</span>
+          <span>{t('table.category')}</span>
+          <span>{t('table.prices')}</span>
+          <span className="text-right">{t('table.actions')}</span>
         </div>
         
         <div className="divide-y divide-warm-100">
@@ -104,20 +112,20 @@ export default function AdminItemsTab({ items, categories, onToggleStatus, onEdi
                   onClick={() => onEdit(item)}
                   className="text-[12px] px-3 py-1.5 rounded-md bg-white border border-warm-200 text-warm-700 font-medium cursor-pointer hover:bg-warm-50 hover:border-warm-300 transition-all shadow-sm"
                 >
-                  Edit
+                  {t('action.edit')}
                 </button>
                 <button 
                   onClick={() => onDelete(item)}
                   className="text-[12px] px-3 py-1.5 rounded-md bg-white border border-red-200 text-red-600 font-medium cursor-pointer hover:bg-red-50 transition-all shadow-sm"
                 >
-                  Delete
+                  {t('action.delete')}
                 </button>
               </div>
             </div>
           ))}
           
           {filteredItems.length === 0 && (
-            <div className="p-8 text-center text-sm text-warm-500">No items match the selected filters.</div>
+            <div className="p-8 text-center text-sm text-warm-500">{t('admin.noItemsMatch')}</div>
           )}
         </div>
       </div>

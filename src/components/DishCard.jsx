@@ -4,7 +4,7 @@ import { getItemText } from '../lib/menuFilter';
 import { trackView } from '../lib/analytics';
 
 export default function DishCard({ item, isSearching, categoryMap }) {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
   const lang = i18n.language;
   const cardRef = useRef(null);
   const trackedRef = useRef(false);
@@ -63,8 +63,8 @@ export default function DishCard({ item, isSearching, categoryMap }) {
           <div className="flex justify-between items-start gap-2">
             <h3 className="text-[13.5px] font-semibold text-warm-800 leading-tight">{name}</h3>
             <div className="flex gap-1 shrink-0">
-              {hasVeg && <span className="text-[10px] px-1.5 py-0.5 rounded font-medium bg-emerald-50 text-emerald-700 leading-none">Veg</span>}
-              {hasSpicy && <span className="text-[10px] px-1.5 py-0.5 rounded font-medium bg-red-50 text-red-700 leading-none">Hot</span>}
+              {hasVeg && <span className="text-[10px] px-1.5 py-0.5 rounded font-medium bg-emerald-50 text-emerald-700 leading-none">{t('dish.veg')}</span>}
+              {hasSpicy && <span className="text-[10px] px-1.5 py-0.5 rounded font-medium bg-red-50 text-red-700 leading-none">{t('dish.hot')}</span>}
             </div>
           </div>
           {description && (

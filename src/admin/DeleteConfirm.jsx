@@ -11,12 +11,12 @@ export default function DeleteConfirm({ count, onConfirm, onCancel }) {
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-lg p-6 w-full max-w-sm">
-        <h3 className="text-lg font-bold text-red-600 mb-2">Confirm Deletion</h3>
+        <h3 className="text-lg font-bold text-red-600 mb-2">{t('admin.confirmTitle')}</h3>
         
         <p className="mb-4 text-gray-700">
           {needsTyping 
             ? t('admin.confirmDeleteMany', { count }) 
-            : 'Are you sure you want to delete this item?'}
+            : t('admin.confirmDeleteSingle')}
         </p>
 
         {needsTyping && (
@@ -34,7 +34,7 @@ export default function DeleteConfirm({ count, onConfirm, onCancel }) {
             onClick={onCancel}
             className="px-4 py-2 bg-gray-200 text-gray-800 rounded font-medium"
           >
-            Cancel
+            {t('admin.cancel')}
           </button>
           <button
             onClick={onConfirm}

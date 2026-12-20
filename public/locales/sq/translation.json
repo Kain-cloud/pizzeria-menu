@@ -1,55 +1,187 @@
 {
-  "app": { "title": "Mirë se vini", "subtitle": "Pizzeria Ardi" },
-  "nav": { "search": "Kërko pjata…" },
+  "app": { "title": "Miresevini", "subtitle": "Pizzeria Ardi · Durrës" },
+  "nav": { "search": "Kërko pizzat…" },
   "categories": {
-    "pizza": "Pica",
-    "kalcone": "Kalcone",
-    "spageti": "Spageti",
+    "pizza": "Pizza",
+    "pasta": "Pasta & Rizoto",
     "rizoto": "Rizoto",
-    "krepa": "Krepa",
-    "sallata": "Sallata",
-    "pije": "Pije"
+    "krepa": "Crêpe",
+    "salads": "Salata",
+    "desserts": "Dessert",
+    "drinks": "Pije"
   },
   "menu": {
     "margherita": {
       "name": "Margherita",
-      "description": "Salcë domatesh, mocarela, borzilok i freskët"
+      "description": "Salsa di tomate, mozzarella, bazilik i ri"
     },
     "penne": {
       "name": "Penne",
-      "description": "Pasta penne klasike me salcën që zgjidhni ju"
+      "description": "Penne klasike me salsë për zgjedhje"
     },
     "spaghetti": {
       "name": "Spaghetti",
-      "description": "Spageti tradicionale me salcën tonë speciale"
+      "description": "Spaghetti traditë me salsën tonë speciale"
     }
   },
   "dish": {
-    "sizes": { "s": "E vogël", "m": "Mesatare", "l": "E madhe", "default": "Çmimi" },
-    "unavailable": "Momentalisht jo e disponueshme",
-    "allergens": "Alergjenët"
+    "sizes": { "s": "Vogël", "m": "Mesatare", "l": "Madh", "default": "Çmimi" },
+    "unavailable": "Tani s'mundet",
+    "allergens": "Alergenët",
+    "veg": "Nëse",
+    "hot": "I ngurtë"
   },
   "search": {
-    "resultsFor": "Rezultate për \"{{query}}\"",
-    "noResults": "Nuk u gjet asnjë pjatë për \"{{query}}\""
+    "resultsFor": "Rezultatet për \"{{query}}\"",
+    "noResults": "Nuk u gjet pizzat për \"{{query}}\""
   },
   "offline": {
-    "stale": "Jeni offline — po shfaqet menuja e ruajtur (mund të jetë e vjetëruar)",
-    "noCache": "Jeni offline dhe nuk ka menu të ruajtur"
+    "stale": "Jeni të brendshëm — duke treguar menunë nga cache (mund të jetë nënkuptuar)",
+    "noCache": "Jeni të brendshëm dhe nuk ka menunë të cache-uar"
   },
   "admin": {
-    "login": "Hyrja e administratorit",
-    "save": "Ruaj",
-    "delete": "Fshi",
+    "title": "Panel i Administrimit",
+    "login": "Hyrje Admin",
+    "logout": "Dilje",
+    "loading": "Duke ngarkuar panelin e administrimit…",
+    "saving": "Duke ruajtur ndërhyrjen…",
+    "save": "Ruaje",
+    "delete": "Fshij",
+    "cancel": "Anulo",
+    "confirm": "Konfirmo",
     "confirmDelete": "Shkruaj DELETE për të konfirmuar",
-    "confirmDeleteMany": "Po fshin {{count}} elemente. Shkruaj DELETE për të konfirmuar."
+    "confirmDeleteMany": "Duke fshire {{count}} objekte. Shkruaj DELETE për të konfirmuar.",
+    "items": "Pizzat",
+    "categories": "Kategoritë",
+    "analytics": "Analitika",
+    "manageItems": "Menaxho pizzat e shfaqura klientëve",
+    "manageCategories": "Menaxho kategoritë dhe renditjen",
+    "manageAnalytics": "Shtoni shikimet e pizzës dhe performancën",
+    "addItem": "Shto pizzë të re",
+    "addCategory": "Shto kategori të re",
+    "editingItem": "Ndrysho pizzën",
+    "editingCategory": "Ndrysho kategorinë",
+    "creatingItem": "Shto pizzë të re",
+    "creatingCategory": "Shto kategori të re",
+    "saving": "Duke ruajtur ndërhyrjen...",
+    "retry": "Riprovo",
+    "noItems": "Nuk ka pizzat që e përputhen me filtrin e zgjedhur.",
+    "noCategories": "Nuk u gjet kategoritë.",
+    "cannotDeleteCategory": "Nuk mund ta fsheni — merrni ose fshini pizzat {{count}} në këtë kategori para parë.",
+    "confirmTitle": "Konfirmo fshirjen",
+    "confirmDeleteSingle": "A dëshironi të fsheni këtë objekt?",
+    "cannotDelete": "Nuk mund ta fsheni këtë kategori. Merrni ose fshini pizzat e saj para parë.",
+    "visible": "I dukshëm",
+    "dragReorder": "Sürrejtni për të ripërdorur kategoritë.",
+    "filterCategory": "Kategoria",
+    "filterStatus": "Statusi",
+    "noItemsMatch": "Nuk ka pizzat që e përputhen me filtrin e zgjedhur.",
+    "noCategories": "Nuk u gjet kategoritë.",
+    "loading": "Duke ngarkuar panelin e administrimit…",
+    "syncing": "Sekronizohet",
+    "totalDishes": "Pizzat totale",
+    "availableNow": "Disponueshme tani",
+    "availableToCustomers": "I disponueshëm për klientët",
+    "hidden": "Fshehur",
+    "live": "I Live",
+    "totalViews": "Shikime totale (7d)",
+    "viewsByCategory": "Shikime sipas kategorisë",
+    "noData": "Nuk ka të dhëna për tani."
+  },
+  "table": {
+    "status": "Statusi",
+    "dish": "Pizzë",
+    "category": "Kategoria",
+    "prices": "Çmet",
+    "actions": "Veprime",
+    "order": "Renditja",
+    "item": "objekt",
+    "items": "objekte"
+  },
+    "hide": "Fsheh",
+    "status": "Statusi",
+    "available": "I disponueshëm",
+    "hidden": "I fshehur",
+    "all": "Të gjitha"
+  },
+  "form": {
+    "name": "Emri",
+    "description": "Përshkrim",
+    "slug": "Slug (auto-gjenerohet)",
+    "category": "Kategoria",
+    "pricing": "Çmimi",
+    "singlePrice": "Çmim i vetëm",
+    "sizes": "Vogël / Mesatare / Madh",
+    "priceS": "Vogël",
+    "priceM": "Mesatare",
+    "priceL": "Madh",
+    "image": "Imazh",
+    "tags": "Etiketa",
+    "tagVegetarian": "Nëse",
+    "tagSpicy": "I ngurtë",
+    "allergens": "Alergenët",
+    "sortOrder": "Renditura",
+    "availableToCustomers": "I disponueshëm për klientët",
+    "emoji": "Emoji",
+    "emojiCustom": "Të personalizuar:",
+    "nameCannotChange": "Emri i kategorisë nuk mund të ndryshohet pas krijimit."
+  },
+  "form.item": {
+    "titleAdd": "Shto pizzë të re",
+    "titleEdit": "Ndrysho pizzën",
+    "nameSq": "Emri (Shqip) *",
+    "nameSqPlaceholder": "p.sh. Margherita",
+    "descSq": "Përshkrim (Shqip)",
+    "descSqPlaceholder": "p.sh. Salsa di tomate, mozzarella, bazilik i ri",
+    "nameEn": "Emri (Anglisht)",
+    "descEn": "Përshkrim (Anglisht)",
+    "nameIt": "Emri (Italisht)",
+    "descIt": "Përshkrim (Italisht)",
+    "nameEs": "Emri (Spanjëllisht)",
+    "descEs": "Përshkrim (Spanjëllisht)",
+    "required": "Emri në shqip është i detyrueshëm.",
+    "save": "Ruaje pizzën",
+    "modifiedElsewhere": "Ky objekt është ndryshuar në tjetër vend. Rinfresko para të ruash."
+  },
+  "form.category": {
+    "titleAdd": "Shto kategori të re",
+    "titleEdit": "Ndrysho kategorinë",
+    "name": "Emri i kategorisë",
+    "id": "ID e kategorisë",
+    "save": "Ruaje kategorinë",
+    "idEmpty": "ID e kategorisë nuk mund të jetë bosh."
+  },
+  "login": {
+    "title": "Hyrje Admin",
+    "subtitle": "Menaxhimi i Pizzerisë Ardi",
+    "email": "Email",
+    "password": "Fjalekalim",
+    "button": "Hyr",
+    "authenticating": "Duke u kyçuar..."
+  },
+  "analytics": {
+    "totalViews": "Shikime totale (7d)",
+    "viewsByCategory": "Shikime sipas kategorisë",
+    "noData": "Nuk ka të dhëna për tani."
+  },
+  "login": {
+    "title": "Hyrje Admin",
+    "subtitle": "Menaxhimi i Pizzerisë Ardi",
+    "email": "Email",
+    "password": "Fjalekalim",
+    "button": "Hyr",
+    "authenticating": "Duke u kyçuar…"
+  },
+  "action": {
+    "edit": "Ndrysho",
+    "delete": "Fshij"
   },
   "footer": {
     "address": "Lagja 4, Rr. \"EGNATIA\", Durrës",
-    "hours": "Hapur çdo ditë 10:00–24:00",
+    "hours": "E hapur ditësor 10:00–24:00",
     "phone": "067 26 06 767"
   },
   "empty": {
-    "category": "Nuk ka pjata në këtë kategori."
+    "category": "Nuk ka pizzat në këtë kategori."
   }
 }

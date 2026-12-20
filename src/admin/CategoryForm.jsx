@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '../lib/supabase';
 
 const PRESET_EMOJIS = ['🍕', '🍝', '🥗', '🍰', '🥤', '🍖', '🍣', '🥙', '☕', '🍷', '🍺', '🥞', '🍚', '🥖', '🍨'];
 
 export default function CategoryForm({ category, onClose, onSave }) {
+  const { t } = useTranslation();
   const isEditing = !!category;
   
   const initialDisplayName = isEditing 
@@ -35,7 +37,7 @@ export default function CategoryForm({ category, onClose, onSave }) {
     setError(null);
 
     try {
-      if (!formData.id.trim()) throw new Error('Category ID cannot be empty');
+      if (!formData.id.trim()) throw new Error(t('form.category.idEmpty'));
 
       const payload = {
         id: formData.id,
@@ -55,7 +57,7 @@ export default function CategoryForm({ category, onClose, onSave }) {
           .select('sort_order')
           .order('sort_order', { ascending: false })
           .limit(1);
-          
+        
         if (countErr) throw countErr;
         
         payload.sort_order = data && data.length > 0 ? data[0].sort_order + 1 : 0;
@@ -80,7 +82,7 @@ export default function CategoryForm({ category, onClose, onSave }) {
       <div className="bg-white rounded-2xl w-full max-w-[400px] border border-warm-200 flex flex-col font-sans shadow-2xl overflow-hidden">
         
         <div className="p-[20px_24px_16px] border-b border-warm-200 flex items-center justify-between shrink-0 bg-warm-50">
-          <div className="text-[16px] font-bold text-warm-900">{isEditing ? 'Edit category' : 'Add new category'}</div>
+          <div className="text-[16px] font-bold text-warm-900">{isEditing ? t('form.category.titleEdit') : t('form.category.titleAdd')}</div>
           <button onClick={onClose} className="text-[20px] text-warm-400 hover:text-warm-900 cursor-pointer bg-transparent border-none leading-none">
             ✕
           </button>
@@ -90,7 +92,7 @@ export default function CategoryForm({ category, onClose, onSave }) {
           {error && <div className="text-red-600 text-[13px] font-medium bg-red-50 p-3 rounded-lg border border-red-100">{error}</div>}
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-[12px] font-semibold text-warm-500 uppercase tracking-wider">Display name</label>
+            <label className="text-[12px] font-semibold text-warm-500 uppercase tracking-wider">{t('form.category.name')}</label>
             <input 
               type="text" 
               className="px-3.5 py-2.5 rounded-lg border border-warm-200 text-[13.5px] bg-white text-warm-900 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all"
@@ -99,12 +101,12 @@ export default function CategoryForm({ category, onClose, onSave }) {
               onChange={handleDisplayNameChange}
               disabled={isEditing}
             />
-            {isEditing && <span className="text-[11px] text-warm-400 mt-1">Category name cannot be changed once created.</span>}
+            {isEditing && <span className="text-[11px] text-warm-400 mt-1">{t('form.category.nameCannotChange')}</span>}
           </div>
 
           {!isEditing && (
             <div className="flex flex-col gap-1.5">
-              <label className="text-[12px] font-semibold text-warm-500 uppercase tracking-wider">Category ID</label>
+              <label className="text-[12px] font-semibold text-warm-500 uppercase tracking-wider">{t('form.category.id')}</label>
               <input 
                 type="text" 
                 required
@@ -116,7 +118,7 @@ export default function CategoryForm({ category, onClose, onSave }) {
           )}
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-[12px] font-semibold text-warm-500 uppercase tracking-wider">Emoji Icon</label>
+            <label className="text-[12px] font-semibold text-warm-500 uppercase tracking-wider">{t('form.emoji')}</label>
             <div className="flex flex-wrap gap-2 mb-2">
               {PRESET_EMOJIS.map(em => (
                 <button
@@ -130,7 +132,7 @@ export default function CategoryForm({ category, onClose, onSave }) {
               ))}
             </div>
             <div className="flex items-center gap-2 mt-1">
-              <span className="text-[13px] text-warm-500 font-medium">Custom:</span>
+              <span className="text-[13px] text-warm-500 font-medium">{t('form.emojiCustom')}</span>
               <input 
                 type="text" 
                 maxLength="2"
@@ -148,7 +150,7 @@ export default function CategoryForm({ category, onClose, onSave }) {
             onClick={onClose}
             className="px-5 py-2 rounded-lg border border-warm-300 bg-white text-[13.5px] text-warm-700 font-medium cursor-pointer hover:bg-warm-100 transition-all shadow-sm"
           >
-            Cancel
+            {t('admin.cancel')}
           </button>
           <button 
             type="button"
@@ -156,7 +158,7 @@ export default function CategoryForm({ category, onClose, onSave }) {
             disabled={saving}
             className="px-6 py-2 rounded-lg border-none bg-brand-500 text-white text-[13.5px] font-semibold cursor-pointer hover:bg-brand-600 disabled:opacity-50 transition-all shadow-sm"
           >
-            {saving ? 'Saving...' : 'Save category'}
+            {saving ? t('admin.saving') : t('form.category.save')}
           </button>
         </div>
       </div>
