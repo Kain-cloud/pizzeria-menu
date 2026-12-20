@@ -162,5 +162,42 @@
   },
   "empty": {
     "category": "Nuk ka pizzat në këtë kategori."
+  },
+  "cart": {
+    "title": "Portokali",
+    "table": "Tavolina",
+    "close": "Mbyll portokalin",
+    "total": "Totali (përbëhet në server)",
+    "serverTotal": "Lëviz në server",
+    "checkout": "Porosi",
+    "sending": "Duke dërguar…",
+    "newOrder": "Porosi tjetër",
+    "noteLabel": "Shënim:",
+    "notePrompt": "Shënim për këtë pizzë:",
+    "editNote": "Ndrysho shënimin",
+    "unknownItem": "Objekt i panjohur",
+    "orderFailed": "Porosia deshtoi. Provoni përsëri."
+  },
+  "orderSent": {
+    "title": "Porosia u dërgua!",
+    "body": "Porosia juaj për tavolinën është dërguar në kuzhinë.",
+    "newOrder": "Porosi tjetër"
+  },
+  "kitchen": {
+    "title": "Kuzhina",
+    "loading": "Duke ngarkuar porosite…",
+    "backToAdmin": "Kthehu në admin",
+    "logout": "Dilje",
+    "new": "të reja",
+    "items": "porosi",
+    "table": "Tavolina",
+    "customerNote": "Shënim nga klienti:",
+    "cancel": "Anullo",
+    "status": {
+      "new": "E re",
+      "preparing": "Duke u pregjedh",
+      "ready": "E gatshme",
+      "served": "Shërbyer"
+    }
   }
 }

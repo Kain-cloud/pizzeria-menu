@@ -51,5 +51,45 @@
   },
   "empty": {
     "category": "Nessun piatto disponibile in questa categoria."
+  },
+  "cart": {
+    "title": "Carrello",
+    "table": "Tavolo",
+    "close": "Chiudi carrello",
+    "total": "Totale (calcolato lato server)",
+    "serverTotal": "Calcolato lato server",
+    "checkout": "Effettua ordine",
+    "sending": "Invio…",
+    "newOrder": "Nuovo ordine",
+    "noteLabel": "Nota:",
+    "notePrompt": "Nota per questo piatto:",
+    "editNote": "Modifica nota",
+    "unknownItem": "Articolo sconosciuto",
+    "orderFailed": "Ordine fallito. Riprova.",
+    "selectTable": "Scegli tavolo",
+    "tablePrompt": "Numero tavolo:",
+    "adding": "Aggiunta…"
+  },
+  "orderSent": {
+    "title": "Ordine inviato!",
+    "body": "Il tuo ordine per il tavolo è stato inviato in cucina.",
+    "newOrder": "Nuovo ordine"
+  },
+  "kitchen": {
+    "title": "Cucina",
+    "loading": "Caricamento ordini…",
+    "backToAdmin": "Torna all'admin",
+    "logout": "Esci",
+    "new": "nuovi",
+    "items": "ordini",
+    "table": "Tavolo",
+    "customerNote": "Nota cliente:",
+    "cancel": "Annulla",
+    "status": {
+      "new": "Nuovo",
+      "preparing": "In preparazione",
+      "ready": "Pronto",
+      "served": "Servito"
+    }
   }
 }

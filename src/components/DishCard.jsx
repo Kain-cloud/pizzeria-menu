@@ -1,13 +1,16 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getItemText } from '../lib/menuFilter';
 import { trackView } from '../lib/analytics';
+import { useCartStore } from '../store/useCartStore';
 
 export default function DishCard({ item, isSearching, categoryMap }) {
   const { i18n, t } = useTranslation();
   const lang = i18n.language;
   const cardRef = useRef(null);
   const trackedRef = useRef(false);
+  const { tableId, tableNumber, addItem } = useCartStore();
+  const [adding, setAdding] = useState(false);
 
   const name = getItemText(item, lang, 'name');
   const description = getItemText(item, lang, 'description');
@@ -90,6 +93,39 @@ export default function DishCard({ item, isSearching, categoryMap }) {
             </span>
           )}
         </div>
+
+        {!tableId ? (
+          <div className="mt-3 w-full">
+            <button
+              onClick={() => {
+                const n = window.prompt(t('cart.tablePrompt', 'Numri i tavolines:'));
+                if (n) {
+                  // Validate via App-level; here we just set optimistically
+                  window.dispatchEvent(new CustomEvent('set-table', { detail: { tableNumber: parseInt(n) } }));
+                }
+              }}
+              className="w-full py-2 rounded-lg border border-warm-200 text-[12px] font-semibold text-warm-700 bg-white hover:bg-warm-50 transition-colors"
+            >
+              {t('cart.selectTable', 'Zgjedh tavolinën')}
+            </button>
+          </div>
+        ) : (
+          <button
+            onClick={() => {
+              setAdding(true);
+              addItem(item.id, 1, [], '');
+              setAdding(false);
+            }}
+            disabled={adding || !item.is_available}
+            className={`w-full py-2.5 rounded-lg font-semibold transition-all shadow-sm ${
+              item.is_available
+                ? 'bg-brand-500 text-white hover:bg-brand-600'
+                : 'bg-warm-100 text-warm-400 cursor-not-allowed'
+            }`}
+          >
+            {adding ? t('cart.adding', 'Shto…') : !item.is_available ? t('dish.unavailable') : t('cart.addToCart', 'Shto në portokalin')}
+          </button>
+        )}
       </div>
     </div>
   );
