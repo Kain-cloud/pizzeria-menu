@@ -1,5 +1,5 @@
 {
-  "app": { "title": "Miresevini", "subtitle": "Pizzeria Ardi · Durrës" },
+  "app": { "title": "Mirësevini", "subtitle": "Pizzeria Ardi · Durrës" },
   "nav": { "search": "Kërko pizzat…" },
   "categories": {
     "pizza": "Pizza",
@@ -13,7 +13,7 @@
   "menu": {
     "margherita": {
       "name": "Margherita",
-      "description": "Salsa di tomate, mozzarella, bazilik i ri"
+      "description": "Sos domate, mozzarella, baza e re"
     },
     "penne": {
       "name": "Penne",
@@ -21,15 +21,15 @@
     },
     "spaghetti": {
       "name": "Spaghetti",
-      "description": "Spaghetti traditë me salsën tonë speciale"
+      "description": "Spaghetti traditë me salsën tonë të veçantë"
     }
   },
   "dish": {
     "sizes": { "s": "Vogël", "m": "Mesatare", "l": "Madh", "default": "Çmimi" },
     "unavailable": "Tani s'mundet",
     "allergens": "Alergenët",
-    "veg": "Nëse",
-    "hot": "I ngurtë"
+    "veg": "Vegetar",
+    "hot": "Pikant"
   },
   "search": {
     "resultsFor": "Rezultatet për \"{{query}}\"",
@@ -54,9 +54,9 @@
     "items": "Pizzat",
     "categories": "Kategoritë",
     "analytics": "Analitika",
-    "manageItems": "Menaxho pizzat e shfaqura klientëve",
+    "manageItems": "Menaxho pizzat e shfaqur klientëve",
     "manageCategories": "Menaxho kategoritë dhe renditjen",
-    "manageAnalytics": "Shtoni shikimet e pizzës dhe performancën",
+    "manageAnalytics": "Shiko shikimet e pizzës dhe performancën",
     "addItem": "Shto pizzë të re",
     "addCategory": "Shto kategori të re",
     "editingItem": "Ndrysho pizzën",
@@ -76,14 +76,12 @@
     "filterCategory": "Kategoria",
     "filterStatus": "Statusi",
     "noItemsMatch": "Nuk ka pizzat që e përputhen me filtrin e zgjedhur.",
-    "noCategories": "Nuk u gjet kategoritë.",
-    "loading": "Duke ngarkuar panelin e administrimit…",
     "syncing": "Sekronizohet",
     "totalDishes": "Pizzat totale",
-    "availableNow": "Disponueshme tani",
-    "availableToCustomers": "I disponueshëm për klientët",
+    "availableNow": "Disponueshëm tani",
+    "availableToCustomers": "Disponueshëm për klientët",
     "hidden": "Fshehur",
-    "live": "I Live",
+    "live": "Aktive",
     "totalViews": "Shikime totale (7d)",
     "viewsByCategory": "Shikime sipas kategorisë",
     "noData": "Nuk ka të dhëna për tani."
@@ -92,17 +90,11 @@
     "status": "Statusi",
     "dish": "Pizzë",
     "category": "Kategoria",
-    "prices": "Çmet",
+    "prices": "Çmetat",
     "actions": "Veprime",
     "order": "Renditja",
-    "item": "objekt",
-    "items": "objekte"
-  },
-    "hide": "Fsheh",
-    "status": "Statusi",
-    "available": "I disponueshëm",
-    "hidden": "I fshehur",
-    "all": "Të gjitha"
+    "item": "Objekt",
+    "items": "Objekte"
   },
   "form": {
     "name": "Emri",
@@ -117,11 +109,11 @@
     "priceL": "Madh",
     "image": "Imazh",
     "tags": "Etiketa",
-    "tagVegetarian": "Nëse",
-    "tagSpicy": "I ngurtë",
+    "tagVegetarian": "Vegetar",
+    "tagSpicy": "Pikant",
     "allergens": "Alergenët",
     "sortOrder": "Renditura",
-    "availableToCustomers": "I disponueshëm për klientët",
+    "availableToCustomers": "Disponueshëm për klientët",
     "emoji": "Emoji",
     "emojiCustom": "Të personalizuar:",
     "nameCannotChange": "Emri i kategorisë nuk mund të ndryshohet pas krijimit."
@@ -132,7 +124,7 @@
     "nameSq": "Emri (Shqip) *",
     "nameSqPlaceholder": "p.sh. Margherita",
     "descSq": "Përshkrim (Shqip)",
-    "descSqPlaceholder": "p.sh. Salsa di tomate, mozzarella, bazilik i ri",
+    "descSqPlaceholder": "p.sh. Sos domate, mozzarella, baza e re",
     "nameEn": "Emri (Anglisht)",
     "descEn": "Përshkrim (Anglisht)",
     "nameIt": "Emri (Italisht)",
@@ -150,19 +142,6 @@
     "id": "ID e kategorisë",
     "save": "Ruaje kategorinë",
     "idEmpty": "ID e kategorisë nuk mund të jetë bosh."
-  },
-  "login": {
-    "title": "Hyrje Admin",
-    "subtitle": "Menaxhimi i Pizzerisë Ardi",
-    "email": "Email",
-    "password": "Fjalekalim",
-    "button": "Hyr",
-    "authenticating": "Duke u kyçuar..."
-  },
-  "analytics": {
-    "totalViews": "Shikime totale (7d)",
-    "viewsByCategory": "Shikime sipas kategorisë",
-    "noData": "Nuk ka të dhëna për tani."
   },
   "login": {
     "title": "Hyrje Admin",
