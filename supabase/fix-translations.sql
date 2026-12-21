@@ -107,9 +107,10 @@ WHERE m.slug = s.slug;
 UPDATE menu_items SET translations = jsonb_set(jsonb_set(translations,
   '{en,name}','"Margherita"'::jsonb), '{es,name}','"Margherita"'::jsonb), updated_at = now()
 WHERE slug = 'margarita';
--- 2) stinet: EN/IT/ES name "Stinët" (Albanian ë) -> house name "Stinet"
+-- 2) stinet: EN/IT/ES name "Stinët" (Albanian ë) -> Seasons / Stagioni / Estaciones
+--    sq (AL) name stays "Stinët" (set by the sq backfill above)
 UPDATE menu_items SET translations = jsonb_set(jsonb_set(jsonb_set(translations,
-  '{en,name}','"Stinet"'::jsonb), '{it,name}','"Stinet"'::jsonb), '{es,name}','"Stinet"'::jsonb), updated_at = now()
+  '{en,name}','"Seasons"'::jsonb), '{it,name}','"Stagioni"'::jsonb), '{es,name}','"Estaciones"'::jsonb), updated_at = now()
 WHERE slug = 'stinet';
 -- 3) pana_karkalec: EN description contains Albanian "majdanoz" -> "parsley"
 UPDATE menu_items SET translations = jsonb_set(translations, '{en,description}',

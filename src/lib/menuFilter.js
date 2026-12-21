@@ -13,7 +13,9 @@ export function filterVisibleMenu(items, categories) {
  * Falls back to slug-based display name.
  */
 export function getItemText(item, lang, field) {
-  return item.translations?.[lang]?.[field]
+  // UI locale 'al' maps to DB translation key 'sq'
+  const dbLang = lang === 'al' ? 'sq' : lang;
+  return item.translations?.[dbLang]?.[field]
     || item.translations?.sq?.[field]
     || item.translations?.en?.[field]
     || (field === 'name' ? item.slug.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) : '');

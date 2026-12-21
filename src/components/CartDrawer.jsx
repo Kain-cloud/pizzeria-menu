@@ -15,7 +15,7 @@ const CART_PRESETS = [
 const presetLabel = (key, lang) => {
   const p = CART_PRESETS.find((x) => x.key === key);
   if (!p) return key;
-  const map = { sq: 'label', en: 'en', it: 'it', es: 'es' };
+  const map = { al: 'label', sq: 'label', en: 'en', it: 'it', es: 'es' };
   return p[map[lang] || 'label'] || key;
 };
 

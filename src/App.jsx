@@ -157,9 +157,10 @@ function App() {
 
   const visibleItems = isSearching
     ? items.filter(item => {
-        const lang = i18n.language;
-        const name = (item.translations?.[lang]?.name || item.slug.replace(/_/g, ' ')).toLowerCase();
-        const desc = (item.translations?.[lang]?.description || '').toLowerCase();
+        // UI locale 'al' maps to DB translation key 'sq'
+        const lang = i18n.language === 'al' ? 'sq' : i18n.language;
+        const name = (item.translations?.[lang]?.name || item.translations?.sq?.name || item.slug.replace(/_/g, ' ')).toLowerCase();
+        const desc = (item.translations?.[lang]?.description || item.translations?.sq?.description || '').toLowerCase();
         const searchText = (name + ' ' + desc).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         return searchText.includes(normalizedQuery);
       })
@@ -199,7 +200,7 @@ function App() {
                 <p className="text-[13px] font-medium text-warm-400 mt-1.5">{t('app.subtitle', 'Pizzeria Ardi · Durrës')}</p>
               </div>
               <div className="flex items-center gap-1 bg-warm-100 rounded-full p-1 shadow-inner border border-warm-200/50">
-                {['sq', 'en', 'it', 'es'].map(lang => (
+                {['al', 'en', 'it', 'es'].map(lang => (
                   <button
                     key={lang}
                     onClick={() => i18n.changeLanguage(lang)}
