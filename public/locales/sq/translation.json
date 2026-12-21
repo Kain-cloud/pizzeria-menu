@@ -3,17 +3,17 @@
   "nav": { "search": "Kërko pizzat…" },
   "categories": {
     "pizza": "Pizza",
-    "pasta": "Pasta & Rizoto",
+    "kalcone": "Kalcone",
+    "spageti": "Spageti & Penne",
     "rizoto": "Rizoto",
-    "krepa": "Crêpe",
-    "salads": "Salata",
-    "desserts": "Dessert",
-    "drinks": "Pije"
+    "krepa": "Krepa",
+    "sallata": "Sallata",
+    "pije": "Pije"
   },
   "menu": {
     "margherita": {
       "name": "Margherita",
-      "description": "Sos domate, mozzarella, baza e re"
+      "description": "Salcë domatesh, mocarela, borzilok i freskët"
     },
     "penne": {
       "name": "Penne",
