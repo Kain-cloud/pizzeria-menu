@@ -227,6 +227,14 @@ export default function CartDrawer({ onClose }) {
             </button>
             <button
               onClick={async () => {
+                // Require a table before submitting
+                if (!tableId) {
+                  const n = window.prompt(t('cart.tablePrompt', 'Numri i tavolines:'));
+                  if (n) {
+                    window.dispatchEvent(new CustomEvent('set-table', { detail: { tableNumber: parseInt(n) } }));
+                  }
+                  return;
+                }
                 setError(null);
                 setOrdering(true);
                 try {
@@ -244,10 +252,10 @@ export default function CartDrawer({ onClose }) {
                   setOrdering(false);
                 }
               }}
-              disabled={ordering}
+              disabled={ordering || !tableId}
               className="flex-1 py-3 rounded-lg font-semibold text-white bg-brand-500 hover:bg-brand-600 disabled:opacity-60 transition-all shadow-sm"
             >
-              {ordering ? t('cart.sending', 'Duke dërguar…') : t('cart.checkout', 'Porosi')}
+              {!tableId ? t('cart.selectTableFirst', 'Zgjedh tavolinën para') : ordering ? t('cart.sending', 'Duke dërguar…') : t('cart.checkout', 'Porosi')}
             </button>
           </div>
         </div>

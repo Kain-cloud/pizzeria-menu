@@ -54,8 +54,10 @@
   },
   "cart": {
     "title": "Basket / Cart",
+    "open": "Basket",
     "table": "Table",
     "close": "Close basket",
+    "selectTableFirst": "Select table first",
     "basketItems": "Items in basket",
     "total": "Total (calculated server-side)",
     "serverTotal": "Calculated server-side",

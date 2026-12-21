@@ -54,8 +54,10 @@
   },
   "cart": {
     "title": "Cesta / Carrito",
+    "open": "Carrito",
     "table": "Mesa",
     "close": "Cerrar carrito",
+    "selectTableFirst": "Selecciona mesa primero",
     "basketItems": "Artículos en la cesta",
     "total": "Total (calculado servidor)",
     "serverTotal": "Calculado servidor",

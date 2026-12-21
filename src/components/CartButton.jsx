@@ -13,12 +13,21 @@ export default function CartButton({ onOpen }) {
   const itemCount = useCartStore((s) => s.itemCount());
   const tableNumber = useCartStore((s) => s.tableNumber);
 
-  if (!tableNumber) return null;
+  // Only show when there are items in the basket
+  if (itemCount === 0) return null;
 
   return (
     <div className="fixed bottom-5 right-5 z-50">
       <button
-        onClick={onOpen}
+        onClick={() => {
+          if (!tableNumber) {
+            const n = window.prompt(t('cart.tablePrompt', 'Numri i tavolines:'));
+            if (n) {
+              window.dispatchEvent(new CustomEvent('set-table', { detail: { tableNumber: parseInt(n) } }));
+            }
+          }
+          onOpen();
+        }}
         aria-label={t('cart.open', 'Portokali')}
         className={`w-14 h-14 rounded-full flex items-center justify-center shadow-lg border-none cursor-pointer transition-all active:scale-95 ${
           itemCount > 0
@@ -27,11 +36,9 @@ export default function CartButton({ onOpen }) {
         }`}
       >
         <CartIcon />
-        {itemCount > 0 && (
-          <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center border-2 border-white">
-            {itemCount > 9 ? '9+' : itemCount}
-          </span>
-        )}
+        <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center border-2 border-white">
+          {itemCount > 9 ? '9+' : itemCount}
+        </span>
       </button>
     </div>
   );

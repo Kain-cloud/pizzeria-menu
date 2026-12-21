@@ -165,8 +165,10 @@
   },
   "cart": {
     "title": "Portokali / Basket",
+    "open": "Portokali",
     "table": "Tavolina",
     "close": "Mbyll portokalin",
+    "selectTableFirst": "Zgjedh tavolinën para",
     "basketItems": "Objetë në portokali",
     "total": "Totali (përbëhet në server)",
     "serverTotal": "Lëviz në server",

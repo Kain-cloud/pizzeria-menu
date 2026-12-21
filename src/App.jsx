@@ -231,8 +231,8 @@ function App() {
             <p className="text-warm-300 tracking-wide">{t('footer.phone')} &nbsp;&middot;&nbsp; {t('footer.hours')}</p>
           </footer>
 
-          {tableId && <CartButton onOpen={() => setShowCart(true)} />}
-          {tableId && showCart && <CartDrawer onClose={() => setShowCart(false)} />}
+          <CartButton onOpen={() => setShowCart(true)} />
+          {showCart && <CartDrawer onClose={() => setShowCart(false)} />}
         </>
       )}
     </div>

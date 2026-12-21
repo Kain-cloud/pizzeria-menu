@@ -54,8 +54,10 @@
   },
   "cart": {
     "title": "Cestino / Carrello",
+    "open": "Carrello",
     "table": "Tavolo",
     "close": "Chiudi carrello",
+    "selectTableFirst": "Seleziona tavola prima",
     "basketItems": "Articoli nel carrello",
     "total": "Totale (calcolato lato server)",
     "serverTotal": "Calcolato lato server",
