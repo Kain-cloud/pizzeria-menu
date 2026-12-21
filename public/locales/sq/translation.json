@@ -164,16 +164,19 @@
     "category": "Nuk ka pizzat në këtë kategori."
   },
   "cart": {
-    "title": "Portokali",
+    "title": "Portokali / Basket",
     "table": "Tavolina",
     "close": "Mbyll portokalin",
+    "basketItems": "Objetë në portokali",
     "total": "Totali (përbëhet në server)",
     "serverTotal": "Lëviz në server",
     "checkout": "Porosi",
     "sending": "Duke dërguar…",
     "newOrder": "Porosi tjetër",
+    "clearBasket": "Hap portokalin",
     "noteLabel": "Shënim:",
-    "notePrompt": "Shënim për këtë pizzë:",
+    "addNote": "Shto shënim (p.sh. alergi):",
+    "notePlaceholder": "Shënim nga klienti…",
     "editNote": "Ndrysho shënimin",
     "unknownItem": "Objekt i panjohur",
     "orderFailed": "Porosia deshtoi. Provoni përsëri."
