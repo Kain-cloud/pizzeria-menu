@@ -1,0 +1,1703 @@
+{
+  "generated_at": "2026-12-23T19:49:23.465Z",
+  "info": {
+    "name": "Pizzeria Benvenuto Ardi",
+    "address": "Lagja 4, Rr. “Egnatia”, Durrës",
+    "phones": {
+      "whatsapp": [
+        "067 26 06 767",
+        "069 33 99 668"
+      ],
+      "telephone": "052 2 30 303"
+    },
+    "hours": "11:00 – 22:30",
+    "facebook": "Pizza “Benvenuto” Durrës",
+    "instagram": "Pizza_Benvenuto.dr",
+    "delivery": {
+      "fee": 50,
+      "minimum_order": 400,
+      "outside_durres_fee": 100
+    }
+  },
+  "sizes": [
+    {
+      "key": "small",
+      "label_sq": "E vogël",
+      "detail_sq": "24 cm, 6 copë",
+      "label_en": "",
+      "label_it": "",
+      "label_es": ""
+    },
+    {
+      "key": "medium",
+      "label_sq": "Mesme",
+      "detail_sq": "30 cm, 8 copë",
+      "label_en": "",
+      "label_it": "",
+      "label_es": ""
+    },
+    {
+      "key": "family",
+      "label_sq": "Familjare",
+      "detail_sq": "36 cm, 12 copë",
+      "label_en": "",
+      "label_it": "",
+      "label_es": ""
+    }
+  ],
+  "extras": [
+    {
+      "category_slug": "pizza",
+      "size_key": "small",
+      "price": 30
+    },
+    {
+      "category_slug": "pizza",
+      "size_key": "medium",
+      "price": 50
+    },
+    {
+      "category_slug": "pizza",
+      "size_key": "family",
+      "price": 80
+    },
+    {
+      "category_slug": "spageti-penne",
+      "size_key": "default",
+      "price": 50
+    },
+    {
+      "category_slug": "rizoto",
+      "size_key": "default",
+      "price": 50
+    },
+    {
+      "category_slug": "krepa",
+      "size_key": "default",
+      "price": 30
+    },
+    {
+      "category_slug": "sallata-fokace",
+      "size_key": "default",
+      "price": 50
+    }
+  ],
+  "categories": [
+    {
+      "slug": "pizza",
+      "sort_order": 1,
+      "translations": {
+        "sq": {
+          "name": "Pizza"
+        }
+      }
+    },
+    {
+      "slug": "kalcone",
+      "sort_order": 2,
+      "translations": {
+        "sq": {
+          "name": "Kalcone"
+        }
+      }
+    },
+    {
+      "slug": "spageti-penne",
+      "sort_order": 3,
+      "translations": {
+        "sq": {
+          "name": "Spageti / Penne"
+        }
+      }
+    },
+    {
+      "slug": "rizoto",
+      "sort_order": 4,
+      "translations": {
+        "sq": {
+          "name": "Rizoto"
+        }
+      }
+    },
+    {
+      "slug": "patate",
+      "sort_order": 5,
+      "translations": {
+        "sq": {
+          "name": "Patate"
+        }
+      }
+    },
+    {
+      "slug": "krepa",
+      "sort_order": 6,
+      "translations": {
+        "sq": {
+          "name": "Krepa"
+        }
+      }
+    },
+    {
+      "slug": "sallata-fokace",
+      "sort_order": 7,
+      "translations": {
+        "sq": {
+          "name": "Sallata dhe Fokace"
+        }
+      }
+    },
+    {
+      "slug": "pije",
+      "sort_order": 8,
+      "translations": {
+        "sq": {
+          "name": "Pije"
+        }
+      }
+    }
+  ],
+  "dishes": [
+    {
+      "slug": "margarita",
+      "category_slug": "pizza",
+      "sort_order": 1,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Margarita",
+          "description": "salcë, mocarela"
+        }
+      },
+      "prices": {
+        "s": 250,
+        "m": 400,
+        "l": 600
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "kerpudha",
+      "category_slug": "pizza",
+      "sort_order": 2,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Kërpudha",
+          "description": "salcë, mocarela, kërpudha"
+        }
+      },
+      "prices": {
+        "s": 300,
+        "m": 450,
+        "l": 650
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "proshute",
+      "category_slug": "pizza",
+      "sort_order": 3,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Proshutë",
+          "description": "salcë, mocarela, proshutë"
+        }
+      },
+      "prices": {
+        "s": 300,
+        "m": 450,
+        "l": 650
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "sallam",
+      "category_slug": "pizza",
+      "sort_order": 4,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Sallam",
+          "description": "salcë, mocarela, sallam"
+        }
+      },
+      "prices": {
+        "s": 300,
+        "m": 450,
+        "l": 650
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "wudi",
+      "category_slug": "pizza",
+      "sort_order": 5,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Wudi",
+          "description": "salcë, mocarela, wudi"
+        }
+      },
+      "prices": {
+        "s": 300,
+        "m": 450,
+        "l": 650
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "proshute-kerpudha",
+      "category_slug": "pizza",
+      "sort_order": 6,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Proshutë – Kërpudha",
+          "description": "salcë, mocarela, proshutë, kërpudha"
+        }
+      },
+      "prices": {
+        "s": 350,
+        "m": 500,
+        "l": 700
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "proshute-pana",
+      "category_slug": "pizza",
+      "sort_order": 7,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Proshutë – Pana",
+          "description": "proshutë, pana, mocarela"
+        }
+      },
+      "prices": {
+        "s": 350,
+        "m": 500,
+        "l": 700
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "speciale",
+      "category_slug": "pizza",
+      "sort_order": 8,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Speciale",
+          "description": "salcë, mocarela, speca, sallam, proshutë, kërpudha, speca të kuq"
+        }
+      },
+      "prices": {
+        "s": 500,
+        "m": 650,
+        "l": 850
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "benvenuto",
+      "category_slug": "pizza",
+      "sort_order": 9,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Benvenuto",
+          "description": "salcë, mocarela, speca, sallam, sallam pikant, domate, djath i bardhë, rigon"
+        }
+      },
+      "prices": {
+        "s": 500,
+        "m": 650,
+        "l": 850
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "tono",
+      "category_slug": "pizza",
+      "sort_order": 10,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Tono",
+          "description": "salcë, mocarela, tono"
+        }
+      },
+      "prices": {
+        "s": 400,
+        "m": 550,
+        "l": 750
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "vegjetariane",
+      "category_slug": "pizza",
+      "sort_order": 11,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Vegjetariane",
+          "description": "salcë, mocarela, speca jeshil, kërpudha, ullinj, qepë, domate"
+        }
+      },
+      "prices": {
+        "s": 400,
+        "m": 550,
+        "l": 750
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "kapricoze",
+      "category_slug": "pizza",
+      "sort_order": 12,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Kapricoze",
+          "description": "salcë, mocarela, speca, proshutë, kërpudha, ullinj"
+        }
+      },
+      "prices": {
+        "s": 450,
+        "m": 600,
+        "l": 800
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "tono-qep-ullinj",
+      "category_slug": "pizza",
+      "sort_order": 13,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Tono Qep Ullinj",
+          "description": "salcë, mocarela, qepë, ullinj, tono"
+        }
+      },
+      "prices": {
+        "s": 450,
+        "m": 600,
+        "l": 800
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "diavolo",
+      "category_slug": "pizza",
+      "sort_order": 14,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Diavolo",
+          "description": "salcë, mocarela, sallam pikant"
+        }
+      },
+      "prices": {
+        "s": 350,
+        "m": 500,
+        "l": 700
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "4-djathrat",
+      "category_slug": "pizza",
+      "sort_order": 15,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "4 Djathrat",
+          "description": "salcë, mocarela, gorgonzola, grana, kaçkavall"
+        }
+      },
+      "prices": {
+        "s": 400,
+        "m": 550,
+        "l": 750
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "4-stinet",
+      "category_slug": "pizza",
+      "sort_order": 16,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "4 Stinët",
+          "description": "salcë, mocarela, tono, proshutë, speca, ullinj"
+        }
+      },
+      "prices": {
+        "s": 450,
+        "m": 600,
+        "l": 800
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "milano",
+      "category_slug": "pizza",
+      "sort_order": 17,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Milano",
+          "description": "salcë, mocarela, proshutë, krudo"
+        }
+      },
+      "prices": {
+        "s": 400,
+        "m": 550,
+        "l": 750
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "sallam-proshute",
+      "category_slug": "pizza",
+      "sort_order": 18,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Sallam Proshutë",
+          "description": "salcë, mocarela, sallam, proshutë"
+        }
+      },
+      "prices": {
+        "s": 350,
+        "m": 500,
+        "l": 700
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "sallam-proshute-kerpudha",
+      "category_slug": "pizza",
+      "sort_order": 19,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Sallam Proshutë Kërpudha",
+          "description": "salcë, mocarela, sallam, proshutë, kërpudha"
+        }
+      },
+      "prices": {
+        "s": 400,
+        "m": 550,
+        "l": 750
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "bejkon",
+      "category_slug": "pizza",
+      "sort_order": 20,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Bejkon",
+          "description": "salcë, mocarela, bejkon"
+        }
+      },
+      "prices": {
+        "s": 400,
+        "m": 550,
+        "l": 750
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "fruta-deti",
+      "category_slug": "pizza",
+      "sort_order": 21,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Fruta Deti",
+          "description": "salcë, mocarela, fruta deti"
+        }
+      },
+      "prices": {
+        "s": 500,
+        "m": 650,
+        "l": 850
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "rukola",
+      "category_slug": "pizza",
+      "sort_order": 22,
+      "is_new": true,
+      "translations": {
+        "sq": {
+          "name": "Rukola",
+          "description": "salcë, mocarela, rukola, krudo, grana"
+        }
+      },
+      "prices": {
+        "s": 450,
+        "m": 650,
+        "l": 850
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "delicioza",
+      "category_slug": "pizza",
+      "sort_order": 23,
+      "is_new": true,
+      "translations": {
+        "sq": {
+          "name": "Delicioza",
+          "description": "salcë, mocarela, rukola, krudo, grana, pomodorini"
+        }
+      },
+      "prices": {
+        "s": 500,
+        "m": 700,
+        "l": 900
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "wudi-patate",
+      "category_slug": "pizza",
+      "sort_order": 24,
+      "is_new": true,
+      "translations": {
+        "sq": {
+          "name": "Wudi + Patate",
+          "description": "salcë, mocarela, wudi, patate"
+        }
+      },
+      "prices": {
+        "s": 350,
+        "m": 500,
+        "l": 700
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "mix-sallamrash",
+      "category_slug": "pizza",
+      "sort_order": 25,
+      "is_new": true,
+      "translations": {
+        "sq": {
+          "name": "Mix Sallamrash",
+          "description": "salcë, mocarela, proshutë, sallam, wudi, pikant, bejkon"
+        }
+      },
+      "prices": {
+        "s": 500,
+        "m": 700,
+        "l": 900
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "acuge",
+      "category_slug": "pizza",
+      "sort_order": 26,
+      "is_new": true,
+      "translations": {
+        "sq": {
+          "name": "Açuge",
+          "description": "salcë, mocarela, açuge"
+        }
+      },
+      "prices": {
+        "s": 400,
+        "m": 550,
+        "l": 750
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "tartuf",
+      "category_slug": "pizza",
+      "sort_order": 27,
+      "is_new": true,
+      "translations": {
+        "sq": {
+          "name": "Tartuf",
+          "description": "salcë, mocarela, tartuf"
+        }
+      },
+      "prices": {
+        "s": 400,
+        "m": 550,
+        "l": 750
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "pana-karkalec",
+      "category_slug": "pizza",
+      "sort_order": 28,
+      "is_new": true,
+      "translations": {
+        "sq": {
+          "name": "Pana Karkalec",
+          "description": "pana, mocarela, karkalec, majdanoz"
+        }
+      },
+      "prices": {
+        "s": 500,
+        "m": 700,
+        "l": 900
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "4-djathrat-sallam-pikant",
+      "category_slug": "pizza",
+      "sort_order": 29,
+      "is_new": true,
+      "translations": {
+        "sq": {
+          "name": "4 Djathrat + Sallam Pikant",
+          "description": "salcë, mocarela, gorgonzola, grana, sallam pikant"
+        }
+      },
+      "prices": {
+        "s": 450,
+        "m": 600,
+        "l": 800
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "kalcone-sipas-deshires",
+      "category_slug": "kalcone",
+      "sort_order": 1,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Kalcone sipas dëshirës",
+          "description": ""
+        }
+      },
+      "prices": {
+        "s": 0,
+        "m": 0,
+        "l": 0
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": false,
+      "image_file": null
+    },
+    {
+      "slug": "spageti-gjalp",
+      "category_slug": "spageti-penne",
+      "sort_order": 1,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Gjalp",
+          "description": "gjalp, djath"
+        }
+      },
+      "prices": {
+        "default": 250
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "spageti-napolitana",
+      "category_slug": "spageti-penne",
+      "sort_order": 2,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Napolitana",
+          "description": "salcë, djath"
+        }
+      },
+      "prices": {
+        "default": 350
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "spageti-bolonjeze",
+      "category_slug": "spageti-penne",
+      "sort_order": 3,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Bolonjeze",
+          "description": "salcë, djath, mish i grirë"
+        }
+      },
+      "prices": {
+        "default": 450
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "spageti-tonno",
+      "category_slug": "spageti-penne",
+      "sort_order": 4,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Tonno",
+          "description": "salcë, tono, djath i grirë"
+        }
+      },
+      "prices": {
+        "default": 550
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "spageti-karbonara",
+      "category_slug": "spageti-penne",
+      "sort_order": 5,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Karbonara",
+          "description": "pana, pançetë, vezë, djath"
+        }
+      },
+      "prices": {
+        "default": 500
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "spageti-benvenuto",
+      "category_slug": "spageti-penne",
+      "sort_order": 6,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Spageti Benvenuto",
+          "description": "pana, salcë, pancetë, kërpudha, djath"
+        }
+      },
+      "prices": {
+        "default": 600
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "spageti-fruta-deti",
+      "category_slug": "spageti-penne",
+      "sort_order": 7,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Spageti Fruta Deti",
+          "description": "salcë, fruta deti, djath"
+        }
+      },
+      "prices": {
+        "default": 600
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "rizoto-fruta-deti",
+      "category_slug": "rizoto",
+      "sort_order": 1,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Rizoto fruta deti",
+          "description": "salcë, fruta deti, djath"
+        }
+      },
+      "prices": {
+        "default": 600
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "rizoto-ala-crema",
+      "category_slug": "rizoto",
+      "sort_order": 2,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Rizoto ala crema",
+          "description": "pana, kërpudha, djath"
+        }
+      },
+      "prices": {
+        "default": 550
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "patate-te-skuqura",
+      "category_slug": "patate",
+      "sort_order": 1,
+      "is_new": true,
+      "translations": {
+        "sq": {
+          "name": "Patate të skuqura",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 250
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "krep-i-embed-1",
+      "category_slug": "krepa",
+      "sort_order": 1,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Krep i ëmbël 1",
+          "description": "çokollatë"
+        }
+      },
+      "prices": {
+        "default": 200
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "krep-i-embed-2",
+      "category_slug": "krepa",
+      "sort_order": 2,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Krep i ëmbël 2",
+          "description": "çokollatë, biskotë"
+        }
+      },
+      "prices": {
+        "default": 250
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "krep-i-embed-3",
+      "category_slug": "krepa",
+      "sort_order": 3,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Krep i ëmbël 3",
+          "description": "çokollatë, biskotë, banana"
+        }
+      },
+      "prices": {
+        "default": 300
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "krep-i-kripur-1",
+      "category_slug": "krepa",
+      "sort_order": 4,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Krep i kripur 1",
+          "description": "proshutë, pana, mocarela"
+        }
+      },
+      "prices": {
+        "default": 300
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "krep-i-kripur-2",
+      "category_slug": "krepa",
+      "sort_order": 5,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Krep i kripur 2",
+          "description": "proshutë, kërpudha, mocarela, pana"
+        }
+      },
+      "prices": {
+        "default": 350
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "sallate-jeshile",
+      "category_slug": "sallata-fokace",
+      "sort_order": 1,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Sallatë jeshile",
+          "description": "sallatë jeshile, ullinj, kastraveca, qepë"
+        }
+      },
+      "prices": {
+        "default": 300
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "sallate-fshati",
+      "category_slug": "sallata-fokace",
+      "sort_order": 2,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Sallatë fshati",
+          "description": "domate, kastraveca, qepë, speca, ullinj, djath i bardhë"
+        }
+      },
+      "prices": {
+        "default": 350
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "sallate-shef",
+      "category_slug": "sallata-fokace",
+      "sort_order": 3,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Sallatë shef",
+          "description": "sallatë jeshile, domate, kastraveca, ullinj, proshutë, mocarela, salcë shef, vezë"
+        }
+      },
+      "prices": {
+        "default": 400
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "sallate-rukola",
+      "category_slug": "sallata-fokace",
+      "sort_order": 4,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Sallatë rukola",
+          "description": "rukola, pomodorini, grana"
+        }
+      },
+      "prices": {
+        "default": 400
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "fokace",
+      "category_slug": "sallata-fokace",
+      "sort_order": 5,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Fokace",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 150
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "coca-cola-033",
+      "category_slug": "pije",
+      "sort_order": 1,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Coca Cola 0.33",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 170
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "coca-cola-040",
+      "category_slug": "pije",
+      "sort_order": 2,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Coca Cola 0.40",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 170
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "pije-freskuese",
+      "category_slug": "pije",
+      "sort_order": 3,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Pije freskuese",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 170
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "uje-05",
+      "category_slug": "pije",
+      "sort_order": 4,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Ujë 0.5",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 70
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "effes-500ml",
+      "category_slug": "pije",
+      "sort_order": 5,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Effes 500 ml",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 250
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "red-bull",
+      "category_slug": "pije",
+      "sort_order": 6,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Red Bull",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 250
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "b52",
+      "category_slug": "pije",
+      "sort_order": 7,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "B52",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 170
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "golden-eagle",
+      "category_slug": "pije",
+      "sort_order": 8,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Golden Eagle",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 170
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "bravo",
+      "category_slug": "pije",
+      "sort_order": 9,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Bravo",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 170
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "uje-vitamin",
+      "category_slug": "pije",
+      "sort_order": 10,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Ujë Vitamin",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 120
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "birra-tirana-033",
+      "category_slug": "pije",
+      "sort_order": 11,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Birra Tirana 0.33",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 150
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "birra-tirana-05",
+      "category_slug": "pije",
+      "sort_order": 12,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Birra Tirana 0.5",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 200
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "korca-05",
+      "category_slug": "pije",
+      "sort_order": 13,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Korça 0.5",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 200
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "elbar-033",
+      "category_slug": "pije",
+      "sort_order": 14,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Elbar 0.33",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 150
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "elbar-weiss",
+      "category_slug": "pije",
+      "sort_order": 15,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Elbar Weiss",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 300
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "peroni-05",
+      "category_slug": "pije",
+      "sort_order": 16,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Peroni 0.5",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 200
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "peroni-nastro-033",
+      "category_slug": "pije",
+      "sort_order": 17,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Peroni Nastro 0.33",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 250
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "tuborg-033",
+      "category_slug": "pije",
+      "sort_order": 18,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Tuborg 0.33",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 200
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "tuborg-05",
+      "category_slug": "pije",
+      "sort_order": 19,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Tuborg 0.5",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 250
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "amstel-05",
+      "category_slug": "pije",
+      "sort_order": 20,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Amstel 0.5",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 250
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "heineken",
+      "category_slug": "pije",
+      "sort_order": 21,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Heineken",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 250
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "weiss-franziskaner-05",
+      "category_slug": "pije",
+      "sort_order": 22,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Weiss Franziskaner 0.5",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 350
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "paulaner-05",
+      "category_slug": "pije",
+      "sort_order": 23,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Paulaner 0.5",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 350
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "grolsch-450ml",
+      "category_slug": "pije",
+      "sort_order": 24,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Grolsch 450 ml",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 350
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "peja-05",
+      "category_slug": "pije",
+      "sort_order": 25,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Peja 0.5",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 200
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "corona",
+      "category_slug": "pije",
+      "sort_order": 26,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Corona",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 300
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "kaizer",
+      "category_slug": "pije",
+      "sort_order": 27,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Kaizer",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 350
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    },
+    {
+      "slug": "verera-te-ndryshme",
+      "category_slug": "pije",
+      "sort_order": 28,
+      "is_new": false,
+      "translations": {
+        "sq": {
+          "name": "Verëra të ndryshme",
+          "description": ""
+        }
+      },
+      "prices": {
+        "default": 150
+      },
+      "allergens": [],
+      "allergens_verified": false,
+      "is_available": true,
+      "image_file": null
+    }
+  ]
+}

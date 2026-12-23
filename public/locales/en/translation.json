@@ -1,12 +1,15 @@
 {
-  "app": { "title": "Benvenuto", "subtitle": "Pizzeria Ardi" },
+  "app": { "title": "Welcome", "subtitle": "Pizzeria Ardi" },
   "nav": { "search": "Search dishes…" },
   "categories": {
     "pizza": "Pizza",
     "kalcone": "Calzone",
+    "spageti-penne": "Spaghetti & Penne",
     "spageti": "Spaghetti",
     "rizoto": "Risotto",
+    "patate": "Potatoes",
     "krepa": "Crêpes",
+    "sallata-fokace": "Salads",
     "sallata": "Salads",
     "pije": "Drinks"
   },
@@ -27,7 +30,9 @@
   "dish": {
     "sizes": { "s": "Small", "m": "Medium", "l": "Large", "default": "Price" },
     "unavailable": "Currently unavailable",
-    "allergens": "Allergens"
+    "allergens": "Allergens",
+    "veg": "Veg",
+    "hot": "Spicy"
   },
   "search": {
     "resultsFor": "Results for \"{{query}}\"",
@@ -46,14 +51,14 @@
   },
   "footer": {
     "address": "Lagja 4, Rr. \"EGNATIA\", Durrës",
-    "hours": "Open daily 10:00–24:00",
+    "hours": "Open daily 11:00–22:30",
     "phone": "067 26 06 767"
   },
   "empty": {
     "category": "No dishes available in this category."
   },
   "cart": {
-    "title": "Basket / Cart",
+    "title": "Basket",
     "open": "Basket",
     "table": "Table",
     "close": "Close basket",
@@ -70,6 +75,7 @@
     "notePlaceholder": "Customer note…",
     "editNote": "Edit note",
     "unknownItem": "Unknown item",
+    "addToCart": "Add to basket",
     "orderFailed": "Order failed. Try again.",
     "selectTable": "Select table",
     "tablePrompt": "Table number:",

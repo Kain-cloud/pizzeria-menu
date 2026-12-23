@@ -4,9 +4,12 @@
   "categories": {
     "pizza": "Pizza",
     "kalcone": "Calzone",
+    "spageti-penne": "Espaguetis y Penne",
     "spageti": "Espaguetis",
     "rizoto": "Risotto",
+    "patate": "Patatas",
     "krepa": "Crepes",
+    "sallata-fokace": "Ensaladas",
     "sallata": "Ensaladas",
     "pije": "Bebidas"
   },
@@ -27,7 +30,9 @@
   "dish": {
     "sizes": { "s": "Pequeña", "m": "Mediana", "l": "Grande", "default": "Precio" },
     "unavailable": "No disponible actualmente",
-    "allergens": "Alérgenos"
+    "allergens": "Alérgenos",
+    "veg": "Veg",
+    "hot": "Picante"
   },
   "search": {
     "resultsFor": "Resultados para \"{{query}}\"",
@@ -46,7 +51,7 @@
   },
   "footer": {
     "address": "Lagja 4, Rr. \"EGNATIA\", Durrës",
-    "hours": "Abierto todos los días 10:00–24:00",
+    "hours": "Abierto todos los días 11:00–22:30",
     "phone": "067 26 06 767"
   },
   "empty": {
@@ -70,6 +75,7 @@
     "notePlaceholder": "Nota del cliente…",
     "editNote": "Editar nota",
     "unknownItem": "Artículo desconocido",
+    "addToCart": "Añadir a la cesta",
     "orderFailed": "Pedido falló. Inténtalo de nuevo.",
     "selectTable": "Elegir mesa",
     "tablePrompt": "Número de mesa:",

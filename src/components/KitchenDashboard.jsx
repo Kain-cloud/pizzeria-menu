@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { fetchOrders, updateOrderStatus, cancelOrder, subscribeToOrders } from '../lib/orders';
 
 const STATUS_LABELS = {
-  al: { new: 'E re', preparing: 'Duke u pregjedh', ready: 'E gatshme', served: 'Shërbyer', cancelled: 'Anulluar' },
-  sq: { new: 'E re', preparing: 'Duke u pregjedh', ready: 'E gatshme', served: 'Shërbyer', cancelled: 'Anulluar' },
+  al: { new: 'E re', preparing: 'Në përgatitje', ready: 'Gati', served: 'Shërbyer', cancelled: 'Anuluar' },
+  sq: { new: 'E re', preparing: 'Në përgatitje', ready: 'Gati', served: 'Shërbyer', cancelled: 'Anuluar' },
   en: { new: 'New', preparing: 'Preparing', ready: 'Ready', served: 'Served', cancelled: 'Cancelled' },
   it: { new: 'Nuovo', preparing: 'In preparazione', ready: 'Pronto', served: 'Servito', cancelled: 'Annullato' },
   es: { new: 'Nuevo', preparing: 'En preparación', ready: 'Listo', served: 'Servido', cancelled: 'Cancelado' },

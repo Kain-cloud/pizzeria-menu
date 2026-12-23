@@ -1,0 +1,16 @@
+{
+  "name": "Pizzeria Benvenuto Ardi",
+  "address": "Lagja 4, Rr. “Egnatia”, Durrës",
+  "phones": {
+    "whatsapp": ["067 26 06 767", "069 33 99 668"],
+    "telephone": "052 2 30 303"
+  },
+  "hours": "11:00 – 22:30",
+  "facebook": "Pizza “Benvenuto” Durrës",
+  "instagram": "Pizza_Benvenuto.dr",
+  "delivery": {
+    "fee": 50,
+    "minimum_order": 400,
+    "outside_durres_fee": 100
+  }
+}

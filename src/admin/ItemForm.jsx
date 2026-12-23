@@ -337,7 +337,7 @@ export default function ItemForm({ item, categories, onClose, onSave }) {
                   disabled={uploading}
                   className="block w-full text-sm text-warm-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 cursor-pointer"
                 />
-                {uploading && <div className="text-[11px] text-brand-600 mt-1 font-medium animate-pulse">{t('admin.saving')}</div>}
+                {uploading && <div className="text-[11px] text-brand-600 mt-1 font-medium animate-pulse">{t('form.uploading')}</div>}
               </div>
             </div>
           </div>

@@ -4,9 +4,12 @@
   "categories": {
     "pizza": "Pizza",
     "kalcone": "Calzone",
+    "spageti-penne": "Spaghetti e Penne",
     "spageti": "Spaghetti",
     "rizoto": "Risotto",
+    "patate": "Patate",
     "krepa": "Crêpe",
+    "sallata-fokace": "Insalate",
     "sallata": "Insalate",
     "pije": "Bevande"
   },
@@ -27,7 +30,9 @@
   "dish": {
     "sizes": { "s": "Piccola", "m": "Media", "l": "Grande", "default": "Prezzo" },
     "unavailable": "Non disponibile al momento",
-    "allergens": "Allergeni"
+    "allergens": "Allergeni",
+    "veg": "Veg",
+    "hot": "Piccante"
   },
   "search": {
     "resultsFor": "Risultati per \"{{query}}\"",
@@ -46,18 +51,18 @@
   },
   "footer": {
     "address": "Lagja 4, Rr. \"EGNATIA\", Durrës",
-    "hours": "Aperto tutti i giorni 10:00–24:00",
+    "hours": "Aperto tutti i giorni 11:00–22:30",
     "phone": "067 26 06 767"
   },
   "empty": {
     "category": "Nessun piatto disponibile in questa categoria."
   },
   "cart": {
-    "title": "Cestino / Carrello",
+    "title": "Carrello",
     "open": "Carrello",
     "table": "Tavolo",
     "close": "Chiudi carrello",
-    "selectTableFirst": "Seleziona tavola prima",
+    "selectTableFirst": "Seleziona prima il tavolo",
     "basketItems": "Articoli nel carrello",
     "total": "Totale (calcolato lato server)",
     "serverTotal": "Calcolato lato server",
@@ -70,6 +75,7 @@
     "notePlaceholder": "Nota cliente…",
     "editNote": "Modifica nota",
     "unknownItem": "Articolo sconosciuto",
+    "addToCart": "Aggiungi al carrello",
     "orderFailed": "Ordine fallito. Riprova.",
     "selectTable": "Scegli tavolo",
     "tablePrompt": "Numero tavolo:",
