@@ -23,6 +23,14 @@ export default function CategoryNav() {
           {t(`categories.${cat.id}`, cat.id)}
         </button>
       ))}
+
+      {activeCategory === 'kalcone' && (
+        <div className="px-2 pt-1">
+          <p className="text-[10px] text-warm-400 italic uppercase tracking-wider">
+            {t('categories.kalconeNote')}
+          </p>
+        </div>
+      )}
     </div>
   );
 }
